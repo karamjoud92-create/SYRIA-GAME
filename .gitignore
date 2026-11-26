@@ -7,3 +7,5 @@ scores.json
 skyfood/dist/_smoke.html
 skyfood/dist/shot-*.png
 skyfood/dist/_smoke-dist.html
+skyfood/dist/_smoke-os.html
+skyfood/dist/_smoke-orders.csv

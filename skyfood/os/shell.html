@@ -1,0 +1,91 @@
+<title>Sky Control Room</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap">
+<style>
+/*CSS*/
+.hdr-right select{font:inherit;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:.35rem .5rem}
+.cloudchip{font-size:.75rem;padding:.2rem .6rem;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
+.cloudchip.on{border-color:var(--good);color:var(--good)}
+.status{font-size:.85rem;color:var(--muted);margin:.75rem 0 0}
+.status.busy::before{content:"";display:inline-block;width:.6rem;height:.6rem;border-radius:50%;border:2px solid var(--amber);border-top-color:transparent;margin-inline-end:.4rem;vertical-align:-1px;animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.lead{font-size:1.15rem;line-height:1.55;max-width:60ch;margin:.75rem 0 0;text-wrap:balance}
+.banner.good{background:var(--good-bg);border-color:var(--good)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:.9rem 1rem;margin-block:.6rem}
+.card .q{font-weight:600;font-size:1.02rem;margin-bottom:.6rem;text-wrap:balance}
+.card .opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:.5rem}
+.card .opt{text-align:start;background:var(--bg);color:var(--fg);border:1px solid var(--line);border-radius:10px;padding:.6rem .75rem;display:flex;flex-direction:column;gap:.2rem;cursor:pointer}
+.card .opt.first{border-style:dashed}
+.card .opt:hover{border-color:var(--accent)}
+.card .opt .small{color:var(--muted)}
+.card.decided{border-color:var(--good);background:var(--good-bg)}
+button.tiny{padding:.15rem .5rem;font-size:.75rem;margin-inline-start:.4rem}
+button.big{font-size:1.05rem;padding:.7rem 1.4rem}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem}
+.chip{background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:10px;padding:.5rem .8rem;display:flex;flex-direction:column;align-items:flex-start;gap:.1rem;cursor:pointer;font-weight:400}
+.chip.ok{border-color:var(--good)} .chip.warn{border-color:var(--warn)}
+.chip .small{color:var(--muted)}
+.map{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:.75rem;direction:ltr}
+.map svg{width:100%;height:auto;display:block;max-height:480px}
+.map path{stroke:var(--bg);stroke-width:1.5}
+.map text{font-size:15px;font-weight:700;fill:var(--fg);paint-order:stroke;stroke:var(--card);stroke-width:4px;text-anchor:middle;font-family:var(--font)}
+.map text.sub{font-size:12px;font-weight:500;fill:var(--muted)}
+.legend{display:flex;flex-wrap:wrap;gap:.4rem 1rem;font-size:.8rem;color:var(--muted);margin-top:.5rem;direction:inherit}
+.legend i{display:inline-block;width:.8rem;height:.8rem;border-radius:3px;vertical-align:-2px;margin-inline-end:.3rem}
+.cuts{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:.6rem}
+.cut{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:.7rem .9rem}
+.cut b{display:block;margin-bottom:.2rem} .cut ul{margin:.3rem 0 0;padding-inline-start:1.1rem;font-size:.85rem}
+.note{font-size:.8rem;color:var(--muted);margin-top:.4rem}
+table.plan td.tripcol{min-width:9rem} table.plan td:first-child{min-width:8rem} .caselist{white-space:normal;min-width:10rem}
+table.cmp td:first-child,table.cmp th:first-child{min-width:13rem}
+.flow{display:grid;gap:.45rem;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:.9rem 1rem}
+.flowrow{display:grid;grid-template-columns:minmax(9rem,14rem) 1fr minmax(7rem,auto);gap:.2rem .9rem;align-items:center}
+.flowrow.end{border-top:1px solid var(--line);padding-top:.5rem;font-weight:700}
+.flowval{text-align:end;white-space:nowrap}
+.deptgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:.75rem}
+.dept{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:.9rem 1rem;min-width:0}
+.dept h3{margin:0 0 .3rem} .dept ul{padding-inline-start:1.1rem;margin:.4rem 0}
+.deptTitle{font-size:1.25rem;margin-top:1.25rem}
+.ds{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:.9rem 1rem;margin-block:.75rem;min-width:0}
+.dshead{display:flex;justify-content:space-between;gap:.75rem;align-items:flex-start}
+.dsacts{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.6rem;align-items:center}
+.pill{font-size:.72rem;padding:.1rem .5rem;border-radius:999px;border:1px solid var(--line);color:var(--muted);vertical-align:middle;margin-inline-start:.3rem}
+.pill.good{border-color:var(--good);color:var(--good)} .pill.ok{border-color:var(--accent);color:var(--accent)} .pill.warn{border-color:var(--warn);color:var(--warn)}
+label.btn{display:inline-block;cursor:pointer}
+.preview{margin-top:.75rem;border-top:1px dashed var(--line);padding-top:.6rem}
+.preview h4{margin:0 0 .4rem;font-size:.95rem}
+.mapping{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:.4rem;margin-block:.4rem .6rem}
+.mapping label{display:flex;flex-direction:column;gap:.15rem} .mapping label span{color:var(--muted)}
+.handrow{margin-top:1rem}
+textarea[data-paste]{min-height:7rem;white-space:pre;overflow:auto}
+@media (max-width:600px){ .flowrow{grid-template-columns:1fr} .flowval{text-align:start} .dshead{flex-direction:column} }
+</style>
+<div class="wrap">
+  <header>
+    <div><h1 id="title">Sky Control Room</h1><p id="subtitle"></p></div>
+    <div class="hdr-right">
+      <label><span id="iamlbl"></span><select id="rolesel"></select></label>
+      <label><span id="weeklbl"></span><input id="weekinp" type="text" placeholder="2026-W48"></label>
+      <span id="cloudchip" class="cloudchip"></span>
+      <button id="langbtn" class="ghost">English</button>
+    </div>
+  </header>
+  <nav id="nav" role="tablist">
+    <button id="tab-home" data-tab="home" role="tab"></button>
+    <button id="tab-details" data-tab="details" role="tab"></button>
+    <button id="tab-money" data-tab="money" role="tab"></button>
+    <button id="tab-whatif" data-tab="whatif" role="tab"></button>
+    <button id="tab-depts" data-tab="depts" role="tab"></button>
+    <button id="tab-data" data-tab="data" role="tab"></button>
+  </nav>
+  <main id="view"></main>
+</div>
+<script>
+/*LIBS*/
+</script>
+<script>
+window.SKY_WORKER_SRC = /*WORKER_SRC*/;
+</script>
+<script>
+/*UI*/
+</script>

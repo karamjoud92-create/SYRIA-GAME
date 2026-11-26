@@ -15,7 +15,7 @@
     "onboard": "node build.js && node tools/onboard-check.mjs",
     "guide": "node build.js && node tools/guide-check.mjs",
     "decide": "node build.js && node tools/decide-check.mjs",
-    "sky": "node skyfood/build.js && node skyfood/test.js && node skyfood/test-dist.js && node skyfood/tools/smoke.mjs && node skyfood/tools/smoke-dist.mjs"
+    "sky": "node skyfood/build.js && node skyfood/os/build.js && node skyfood/test.js && node skyfood/test-dist.js && node skyfood/os/test-lp.js && node skyfood/os/test-model.js && node skyfood/os/test-import.js && node skyfood/tools/smoke.mjs && node skyfood/tools/smoke-dist.mjs && node skyfood/os/tools/smoke-os.mjs"
   },
   "devDependencies": {
     "playwright": "^1.63.0"
