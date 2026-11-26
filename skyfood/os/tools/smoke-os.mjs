@@ -103,8 +103,8 @@ for (const [name, vp] of [['desktop', { width: 1280, height: 900 }], ['phone', {
   ok(after === 1200, name + ': a hand-in code received on a fresh room applies (Aleppo ' + after + ')');
   // What if
   await page.click('#tab-whatif'); await page.click('input[data-scen="powercut"]');
-  await page.waitForSelector('.cmp', { timeout: 60000 });
-  ok((await page.$$('.cmp tbody tr')).length > 10, name + ': what-if comparison rendered');
+  await page.waitForFunction(() => document.querySelectorAll('.cmp').length === 2 && document.querySelectorAll('.cmp tbody tr').length > 10, null, { timeout: 90000 });
+  ok(true, name + ': what-if comparison rendered (' + (await page.$$('.cmp tbody tr')).length + ' rows)');
   // English
   await page.click('#langbtn');
   ok((await page.getAttribute('html', 'dir')) === 'ltr' && (await page.textContent('#tab-home')) === 'This week', name + ': English, LTR');

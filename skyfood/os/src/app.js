@@ -185,11 +185,16 @@
       .catch(function (e) { if (my !== gen) return; R.busy = false; R.error = String(e && e.message || e); render(); });
   }
   function activeScen() { return Object.keys(scen).filter(function (k) { return scen[k]; }); }
+  var scenSeq = 0;
   function runScenario() {
-    var keys = activeScen(), my = gen;
-    if (!keys.length) { R.scen = null; render(); return; }
+    var keys = activeScen(), my = gen, mine = ++scenSeq;
+    if (!keys.length) { R.scen = null; R.scenBusy = false; render(); return; }
     R.scenBusy = true; render();
-    run('scenario', { D: D(), keys: keys, budget: 60 }).then(function (res) { if (my !== gen) return; R.scen = res.scen; R.scenBn = res.scenBn; R.scenBusy = false; render(); }).catch(function () { R.scenBusy = false; render(); });
+    run('scenario', { D: D(), keys: keys, budget: 60 }).then(function (res) {
+      if (mine !== scenSeq) return;                 // a newer scenario request superseded this one
+      if (my !== gen) return;                       // the data changed meanwhile; compute() re-runs the scenario when it finishes
+      R.scen = res.scen; R.scenBn = res.scenBn; R.scenBusy = false; render();
+    }).catch(function () { if (mine === scenSeq) { R.scenBusy = false; render(); } });
   }
   var timer = null;
   function changed() { touch(); R.stage = 'queued'; R.busy = true; clearTimeout(timer); timer = setTimeout(compute, 350); if (cloud.on && cloud.canEdit) pushCompany(); window.SKY_DEBUG = { worker: !!worker, stage: 'queued', cloud: cloud.on }; }
