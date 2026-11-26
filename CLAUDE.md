@@ -117,3 +117,9 @@ See `docs/PROGRESS.md` for what has been built, the decisions worth not undoing,
 
 ## Saves
 Browser `localStorage` key `transition-syria-v6`, plus copy/paste save codes (base64 JSON). Bump the key/`state.v` if the state shape changes incompatibly (v6 added `pv.jobless`, `s.ind` and `s.bar`, and dropped `pv.mines`).
+
+## Also in this repository: `skyfood/`
+A separate product, not part of the game: a weekly decision tool for a food plant (cheese and mouneh),
+with its own LP solver. `npm run sky` builds and tests it. See `skyfood/README.md`. Nothing in the game
+imports it and it imports nothing from the game; the rules above about bilingual text, RTL, no external
+assets and no fogged numbers apply to it too.
