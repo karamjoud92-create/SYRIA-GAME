@@ -1,0 +1,1284 @@
+<title>Sky Joud Distribution Desk</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap">
+<style>
+/* Layout: a quiet operations desk. One column of sections, numbers in tabular figures, colour only where it means something. */
+:root{
+  --bg:#F5F6F2; --fg:#1B2420; --muted:#5E6A63; --line:#D8DDD5; --card:#FFFFFF;
+  --accent:#3E6B3A; --accent-ink:#FFFFFF; --amber:#C98A1B;
+  --good:#3E8E55; --warn:#D39A2C; --bad:#C2473C; --good-bg:#E4F1E6; --warn-bg:#FBF0DA; --bad-bg:#F8E3E0;
+  --font:'IBM Plex Sans Arabic',system-ui,-apple-system,'Segoe UI',Roboto,'Noto Sans Arabic',sans-serif;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#121715; --fg:#E8ECE7; --muted:#9AA69E; --line:#2A332E; --card:#1A211D;
+  --accent:#7FB37A; --accent-ink:#0F1511; --amber:#E0A93C;
+  --good:#6FBF85; --warn:#E0B055; --bad:#E07A6E; --good-bg:#1D2E22; --warn-bg:#33291A; --bad-bg:#3A1F1C; color-scheme:dark } }
+:root[data-theme="dark"]{
+  --bg:#121715; --fg:#E8ECE7; --muted:#9AA69E; --line:#2A332E; --card:#1A211D;
+  --accent:#7FB37A; --accent-ink:#0F1511; --amber:#E0A93C;
+  --good:#6FBF85; --warn:#E0B055; --bad:#E07A6E; --good-bg:#1D2E22; --warn-bg:#33291A; --bad-bg:#3A1F1C; color-scheme:dark }
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--font);font-size:15px;line-height:1.5;font-variant-numeric:tabular-nums}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+.wrap{max-width:1100px;margin:0 auto;padding-block:0 3rem;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:.75rem 1.5rem;padding-block:1.25rem .75rem;border-bottom:1px solid var(--line)}
+header h1{margin:0;font-size:1.45rem;font-weight:700;letter-spacing:-.01em;text-wrap:balance}
+header p{margin:.1rem 0 0;color:var(--muted);font-size:.9rem}
+.hdr-right{display:flex;align-items:center;gap:.75rem;flex-wrap:wrap}
+.hdr-right label{display:flex;align-items:center;gap:.4rem;font-size:.85rem;color:var(--muted)}
+.hdr-right input{width:9rem}
+nav{display:flex;gap:.25rem;overflow-x:auto;padding-block:.75rem;border-bottom:1px solid var(--line)}
+nav button{background:none;border:1px solid transparent;color:var(--muted);padding:.45rem .9rem;border-radius:999px;font:inherit;font-weight:500;cursor:pointer;white-space:nowrap}
+nav button.on{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+nav button:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+section{margin-block:1.75rem 0}
+h2{font-size:1.05rem;margin:0 0 .5rem;font-weight:700}
+h3{font-size:.95rem;margin:1.25rem 0 .5rem;font-weight:600}
+.muted{color:var(--muted)} .small{font-size:.8rem} .strong{font-weight:700} .c{text-align:center}
+.good-t{color:var(--good)} .bad-t{color:var(--bad)} .warn-t{color:var(--warn)}
+.banner{margin-block:1rem 0;padding:.65rem .9rem;border-radius:8px;background:var(--warn-bg);border:1px solid var(--warn);font-size:.9rem}
+.banner.bad{background:var(--bad-bg);border-color:var(--bad)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:.75rem;margin-block:1.25rem 0}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:.85rem 1rem;min-width:0;display:flex;flex-direction:column;gap:.3rem}
+.tile .label{font-size:.75rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.tile .value{font-size:1.5rem;font-weight:700;line-height:1.2;overflow-wrap:anywhere}
+.tile .sub{font-size:.8rem;color:var(--muted)}
+.bar{height:6px;background:var(--line);border-radius:3px;overflow:hidden}
+.bar span{display:block;height:100%;background:var(--accent);border-radius:3px}
+.bar.good span{background:var(--good)} .bar.warn span{background:var(--warn)} .bar.bad span{background:var(--bad)}
+.scroll{overflow-x:auto;min-width:0}
+table{border-collapse:collapse;width:100%;font-size:.9rem;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+th,td{padding:.5rem .6rem;border-bottom:1px solid var(--line);text-align:start;vertical-align:top}
+th{font-size:.75rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);font-weight:600;background:var(--bg)}
+th.grp{text-align:center;border-inline-start:1px solid var(--line)}
+tr:last-child td{border-bottom:none}
+td.num,th.num{text-align:end;white-space:nowrap}
+td.w{min-width:9rem}
+td.w .bar{margin-block:.4rem .2rem}
+tr.hl td{background:var(--good-bg)}
+table.cmp td:first-child,table.cmp th:first-child{min-width:13rem}
+.ops{display:grid;gap:.6rem;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:.9rem 1rem}
+.opsrow{display:grid;grid-template-columns:minmax(7rem,12rem) 1fr;gap:.2rem .9rem;align-items:center}
+.opsrow .opsname{font-weight:500}
+.opsrow .opstext{grid-column:2;color:var(--muted)}
+.bn{display:grid;gap:.5rem}
+.bnrow{display:grid;grid-template-columns:minmax(8rem,14rem) 1fr minmax(8rem,auto);gap:.25rem .9rem;align-items:center}
+.bnrow.first .bnname{font-weight:700}
+.bnval{text-align:end;white-space:nowrap}
+.scen{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:.6rem;margin-block:.75rem 1.25rem}
+.scenrow{display:flex;gap:.7rem;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:.7rem .9rem;cursor:pointer}
+.scenrow.on{border-color:var(--accent);background:var(--good-bg)}
+.scenrow input{margin-top:.3rem}
+details{background:var(--card);border:1px solid var(--line);border-radius:10px;margin-block:.75rem 0;padding:0 1rem}
+summary{cursor:pointer;font-weight:700;padding-block:.75rem;list-style:none;display:flex;align-items:center;gap:.5rem}
+summary::before{content:"";width:.5rem;height:.5rem;border-inline-end:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(-45deg);transition:transform .15s}
+[dir="rtl"] summary::before{transform:rotate(135deg)}
+details[open] summary::before{transform:rotate(45deg)}
+details>*:not(summary){margin-bottom:1rem}
+.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:.75rem}
+.field{display:flex;flex-direction:column;gap:.25rem;font-size:.85rem;color:var(--muted)}
+input[type=number],input[type=text],select,textarea{font:inherit;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:.35rem .5rem;min-width:0}
+table.edit input[type=number]{width:5.5rem} table.edit input[type=text]{width:9rem} table.recipe input[type=number]{width:4.5rem}
+table.edit td{padding:.3rem .4rem} table.edit th{white-space:nowrap}
+textarea{width:100%;min-height:9rem;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.8rem;box-sizing:border-box}
+button{font:inherit;background:var(--accent);color:var(--accent-ink);border:none;border-radius:8px;padding:.45rem .9rem;cursor:pointer;font-weight:500}
+button.ghost{background:transparent;color:var(--fg);border:1px solid var(--line)}
+button.x{background:transparent;color:var(--muted);padding:.1rem .4rem;font-size:1.1rem;line-height:1}
+button.x:hover{color:var(--bad)}
+ol.how{padding-inline-start:1.25rem;max-width:65ch} ol.how li{margin-block:.4rem}
+@media (max-width:600px){
+  .opsrow,.bnrow{grid-template-columns:1fr}
+  .opsrow .opstext{grid-column:1}
+  .bnval{text-align:start}
+  header h1{font-size:1.25rem}
+}
+@media (prefers-reduced-motion: reduce){ *{transition:none!important} }
+
+.map{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:.75rem;direction:ltr}
+.map svg{width:100%;height:auto;display:block;max-height:520px}
+.map path{stroke:var(--bg);stroke-width:1.5;transition:fill-opacity .2s}
+.map text{font-size:15px;font-weight:700;fill:var(--fg);paint-order:stroke;stroke:var(--card);stroke-width:4px;text-anchor:middle;font-family:var(--font)}
+.map text.sub{font-size:12px;font-weight:500;fill:var(--muted)}
+.legend{display:flex;flex-wrap:wrap;gap:.4rem 1rem;font-size:.8rem;color:var(--muted);margin-top:.5rem;direction:inherit}
+.legend i{display:inline-block;width:.8rem;height:.8rem;border-radius:3px;vertical-align:-2px;margin-inline-end:.3rem}
+.cuts{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:.6rem}
+.cut{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:.7rem .9rem}
+.cut b{display:block;margin-bottom:.2rem}
+.cut ul{margin:.3rem 0 0;padding-inline-start:1.1rem;font-size:.85rem}
+.note{font-size:.8rem;color:var(--muted);margin-top:.4rem}
+table.plan td:nth-child(2){min-width:9rem} table.plan td:first-child{min-width:8rem}
+</style>
+<div class="wrap">
+  <header>
+    <div><h1 id="title">Sky Joud Distribution Desk</h1><p id="subtitle"></p></div>
+    <div class="hdr-right">
+      <label><span id="weeklbl"></span><input id="weekinp" type="text" placeholder="2026-W48"></label>
+      <button id="langbtn" class="ghost">English</button>
+    </div>
+  </header>
+  <nav role="tablist">
+    <button id="tab-dispatch" data-tab="dispatch" role="tab"></button>
+    <button id="tab-inputs" data-tab="inputs" role="tab"></button>
+    <button id="tab-whatif" data-tab="whatif" role="tab"></button>
+    <button id="tab-data" data-tab="data" role="tab"></button>
+  </nav>
+  <main id="view"></main>
+</div>
+<script>
+// Sky Food weekly decision engine. Pure logic, no DOM. Runs in the browser and in Node.
+//
+// The GM's problem: one weekly plan that respects every department's constraints at once.
+// We write that plan as a small linear program (plus a yes/no per product for changeovers),
+// solve it, and then ask the model two more questions the GM cares about:
+//   1. which constraint is actually holding the company back this week, and what one more
+//      unit of it is worth (bottlenecks), and
+//   2. what the company would lose if one department's instinct ran the week (department plans).
+(function (root) {
+  'use strict';
+
+  // ---------------------------------------------------------------------------------------
+  // LP solver: dense two-phase simplex with Bland's rule.
+  //   maximize  c·x   subject to  A x <= b,  x >= 0.
+  // Rows with negative b get an artificial variable (phase 1). Bland's rule is slow but
+  // cannot cycle; our models have ~80 columns, so it does not matter.
+  // ---------------------------------------------------------------------------------------
+  var EPS = 1e-9;
+
+  function simplex(c, A, b) {
+    var m = A.length, n = c.length;
+    var neg = [], k = 0, i, j;
+    for (i = 0; i < m; i++) { neg[i] = b[i] < -EPS; if (neg[i]) k++; }
+    var W = n + m + k + 1;               // vars, slacks, artificials, rhs
+    var T = [], basis = new Array(m), ai = 0;
+    for (i = 0; i < m; i++) {
+      var row = new Float64Array(W), sgn = neg[i] ? -1 : 1;
+      for (j = 0; j < n; j++) row[j] = sgn * A[i][j];
+      row[n + i] = sgn;
+      if (neg[i]) { row[n + m + ai] = 1; basis[i] = n + m + ai; ai++; } else basis[i] = n + i;
+      row[W - 1] = sgn * b[i];
+      T.push(row);
+    }
+    function pivot(r, col) {
+      var pr = T[r], pv = pr[col], jj, ii;
+      for (jj = 0; jj < W; jj++) pr[jj] /= pv;
+      for (ii = 0; ii < m; ii++) if (ii !== r) {
+        var f = T[ii][col];
+        if (Math.abs(f) > EPS) { var ro = T[ii]; for (jj = 0; jj < W; jj++) ro[jj] -= f * pr[jj]; }
+      }
+      basis[r] = col;
+    }
+    // zrow holds reduced costs: zrow[j] = -c_j + c_B B^-1 A_j ; optimal when all >= 0.
+    function run(zrow, maxCol) {
+      for (var iter = 0; iter < 5000; iter++) {
+        var enter = -1, most = -EPS;
+        if (iter < 300) { for (j = 0; j < maxCol; j++) if (zrow[j] < most) { most = zrow[j]; enter = j; } }   // Dantzig
+        else { for (j = 0; j < maxCol; j++) if (zrow[j] < -EPS) { enter = j; break; } }              // Bland: cannot cycle
+        if (enter < 0) return 'optimal';
+        var leave = -1, best = Infinity;
+        for (i = 0; i < m; i++) {
+          var a = T[i][enter];
+          if (a > EPS) {
+            var ratio = T[i][W - 1] / a;
+            if (ratio < best - EPS || (Math.abs(ratio - best) <= EPS && basis[i] < basis[leave])) { best = ratio; leave = i; }
+          }
+        }
+        if (leave < 0) return 'unbounded';
+        pivot(leave, enter);
+        var f = zrow[enter];
+        for (j = 0; j < W; j++) zrow[j] -= f * T[leave][j];
+      }
+      return 'iterations';
+    }
+    // Phase 1: maximize -(sum of artificials).
+    if (k > 0) {
+      var z1 = new Float64Array(W);
+      for (j = n + m; j < W - 1; j++) z1[j] = 1;
+      for (i = 0; i < m; i++) if (basis[i] >= n + m) for (j = 0; j < W; j++) z1[j] -= T[i][j];
+      var st1 = run(z1, W - 1);
+      if (st1 !== 'optimal' || -z1[W - 1] > 1e-6) return { status: 'infeasible' };
+      // Drive leftover artificials out of the basis.
+      for (i = 0; i < m; i++) if (basis[i] >= n + m) {
+        var col = -1;
+        for (j = 0; j < n + m; j++) if (Math.abs(T[i][j]) > 1e-7) { col = j; break; }
+        if (col >= 0) pivot(i, col);          // degenerate row: rhs is 0, any pivot is fine
+      }
+    }
+    // Phase 2: the real objective.
+    var z = new Float64Array(W);
+    for (j = 0; j < n; j++) z[j] = -c[j];
+    for (i = 0; i < m; i++) { var cb = basis[i] < n ? c[basis[i]] : 0; if (cb) for (j = 0; j < W; j++) z[j] += cb * T[i][j]; }
+    var st = run(z, n + m);
+    if (st !== 'optimal') return { status: st };
+    var x = new Float64Array(n);
+    for (i = 0; i < m; i++) if (basis[i] < n) x[basis[i]] = T[i][W - 1];
+    return { status: 'optimal', x: x, z: z[W - 1] };
+  }
+
+  // Branch and bound over 0/1 variables. Few binaries (one per product), so depth-first is fine.
+  function solveMILP(c, A, b, bins) {
+    var best = null, nodes = 0;
+    solveMILP.nodes = 0;
+    function rec(A2, b2) {
+      nodes++;
+      if (nodes > 400) return;
+      var r = simplex(c, A2, b2);
+      if (r.status !== 'optimal') return;
+      if (best && r.z <= best.z + 1e-7) return;
+      var frac = -1, dist = Infinity;
+      for (var t = 0; t < bins.length; t++) {
+        var v = r.x[bins[t]], d = Math.abs(v - Math.round(v));
+        if (d > 1e-6 && d < dist) { dist = d; frac = bins[t]; }   // closest to integral first: cheap pruning
+      }
+      if (frac < 0) { best = r; return; }
+      var n = c.length;
+      var r0 = new Float64Array(n); r0[frac] = 1;                   // y <= 0
+      var r1 = new Float64Array(n); r1[frac] = -1;                  // -y <= -1
+      var up = r.x[frac] >= 0.5;
+      rec(A2.concat([up ? r1 : r0]), b2.concat([up ? -1 : 0]));
+      rec(A2.concat([up ? r0 : r1]), b2.concat([up ? 0 : -1]));
+    }
+    if (bins.length) {                       // incumbent: force every binary to 1, a plain LP
+      var A1 = A.slice(), b1 = b.slice();
+      for (var q = 0; q < bins.length; q++) { var rr = new Float64Array(c.length); rr[bins[q]] = -1; A1.push(rr); b1.push(-1); }
+      var r1 = simplex(c, A1, b1);
+      if (r1.status === 'optimal') best = r1;
+    }
+    rec(A, b);
+    solveMILP.nodes = nodes;
+    return best || { status: 'infeasible' };
+  }
+
+  // ---------------------------------------------------------------------------------------
+  // Sample company data. EXAMPLE FIGURES ONLY: shaped like a cheese + mouneh plant so the tool
+  // opens in a working state. Every number is meant to be replaced by the real one.
+  // ---------------------------------------------------------------------------------------
+  var CHANNELS = ['retail', 'wholesale', 'export'];
+
+  function sampleData() {
+    return {
+      v: 1,
+      currency: 'USD',
+      week: '',
+      channels: CHANNELS.slice(),
+      products: [
+        { id: 'tri', name: { en: 'Triangle cheese, box of 8', ar: 'جبنة مثلثات، علبة 8' }, line: 'cheese', cold: true, open: 1500,
+          hours: 5, labour: 40, kwh: 40, setup: 1.5, hold: 0.03,
+          bom: { milkpowder: 0.045, fat: 0.035, salts: 0.003, foilbox: 1 },
+          ch: { retail: { price: 1.10, demand: 12000, min: 4000 }, wholesale: { price: 0.85, demand: 15000, min: 6000 }, export: { price: 1.05, demand: 5000, min: 0 } } },
+        { id: 's200', name: { en: 'Spreadable cheese, 200 g tub', ar: 'جبنة قابلة للدهن، علبة 200 غ' }, line: 'cheese', cold: true, open: 800,
+          hours: 4, labour: 35, kwh: 35, setup: 1, hold: 0.03,
+          bom: { milkpowder: 0.07, fat: 0.06, salts: 0.004, tub200: 1 },
+          ch: { retail: { price: 1.30, demand: 5000, min: 1500 }, wholesale: { price: 1.10, demand: 6000, min: 2000 }, export: { price: 1.25, demand: 2000, min: 0 } } },
+        { id: 's500', name: { en: 'Spreadable cheese, 500 g tub', ar: 'جبنة قابلة للدهن، علبة 500 غ' }, line: 'cheese', cold: true, open: 300,
+          hours: 6, labour: 38, kwh: 45, setup: 1, hold: 0.05,
+          bom: { milkpowder: 0.17, fat: 0.15, salts: 0.01, tub500: 1 },
+          ch: { retail: { price: 2.90, demand: 2000, min: 500 }, wholesale: { price: 1.45, demand: 4000, min: 1000 }, export: { price: 2.80, demand: 1000, min: 0 } } },
+        { id: 'makdous', name: { en: 'Makdous, 650 g jar', ar: 'مكدوس، مرطبان 650 غ' }, line: 'jar', cold: false, open: 400,
+          hours: 8, labour: 120, kwh: 20, setup: 2, hold: 0.02,
+          bom: { eggplant: 0.5, walnut: 0.06, oliveoil: 0.25, jar: 1, lid: 1 },
+          ch: { retail: { price: 5.50, demand: 2500, min: 800 }, wholesale: { price: 4.80, demand: 3000, min: 1000 }, export: { price: 6.20, demand: 2000, min: 500 } } },
+        { id: 'muhammara', name: { en: 'Muhammara, 300 g jar', ar: 'محمّرة، مرطبان 300 غ' }, line: 'jar', cold: false, open: 200,
+          hours: 5, labour: 70, kwh: 15, setup: 1.5, hold: 0.02,
+          bom: { pepper: 0.25, walnut: 0.04, oliveoil: 0.05, jar: 1, lid: 1 },
+          ch: { retail: { price: 3.20, demand: 2000, min: 500 }, wholesale: { price: 2.80, demand: 2500, min: 500 }, export: { price: 3.80, demand: 1500, min: 0 } } },
+        { id: 'pickles', name: { en: 'Mixed pickles, 650 g jar', ar: 'مخلل مشكّل، مرطبان 650 غ' }, line: 'jar', cold: false, open: 600,
+          hours: 4, labour: 60, kwh: 10, setup: 1, hold: 0.01,
+          bom: { vegetables: 0.45, jar: 1, lid: 1 },
+          ch: { retail: { price: 2.00, demand: 3000, min: 500 }, wholesale: { price: 1.70, demand: 4000, min: 1000 }, export: { price: 2.40, demand: 1000, min: 0 } } },
+        { id: 'jam', name: { en: 'Apricot jam, 400 g jar', ar: 'مربى مشمش، مرطبان 400 غ' }, line: 'jar', cold: false, open: 300,
+          hours: 4, labour: 60, kwh: 18, setup: 1, hold: 0.01,
+          bom: { fruit: 0.35, sugar: 0.2, jar: 1, lid: 1 },
+          ch: { retail: { price: 2.60, demand: 2500, min: 500 }, wholesale: { price: 2.20, demand: 3000, min: 500 }, export: { price: 3.00, demand: 800, min: 0 } } }
+      ],
+      materials: {
+        milkpowder: { name: { en: 'Milk powder', ar: 'حليب بودرة' }, unit: 'kg', stock: 1200, arriving: 1500, price: 3.60, buyMax: 1500, imported: true },
+        fat: { name: { en: 'Butter / vegetable fat', ar: 'زبدة / دهن نباتي' }, unit: 'kg', stock: 900, arriving: 0, price: 2.40, buyMax: 1500, imported: true },
+        salts: { name: { en: 'Emulsifying salts', ar: 'أملاح استحلاب' }, unit: 'kg', stock: 150, arriving: 0, price: 9.00, buyMax: 300, imported: true },
+        foilbox: { name: { en: 'Foil + triangle box', ar: 'قصدير + علبة مثلثات' }, unit: 'pc', stock: 15000, arriving: 0, price: 0.07, buyMax: 25000, imported: true },
+        tub200: { name: { en: 'Tub 200 g', ar: 'علبة 200 غ' }, unit: 'pc', stock: 6000, arriving: 0, price: 0.09, buyMax: 12000, imported: true },
+        tub500: { name: { en: 'Tub 500 g', ar: 'علبة 500 غ' }, unit: 'pc', stock: 2000, arriving: 0, price: 0.16, buyMax: 6000, imported: true },
+        eggplant: { name: { en: 'Baby eggplant', ar: 'باذنجان صغير' }, unit: 'kg', stock: 600, arriving: 0, price: 0.45, buyMax: 2500, imported: false },
+        walnut: { name: { en: 'Walnuts', ar: 'جوز' }, unit: 'kg', stock: 120, arriving: 0, price: 7.00, buyMax: 300, imported: false },
+        oliveoil: { name: { en: 'Olive oil', ar: 'زيت زيتون' }, unit: 'L', stock: 500, arriving: 0, price: 4.50, buyMax: 1500, imported: false },
+        pepper: { name: { en: 'Red pepper paste', ar: 'دبس فليفلة' }, unit: 'kg', stock: 300, arriving: 0, price: 1.80, buyMax: 1500, imported: false },
+        vegetables: { name: { en: 'Pickling vegetables', ar: 'خضار للتخليل' }, unit: 'kg', stock: 800, arriving: 0, price: 0.50, buyMax: 3000, imported: false },
+        fruit: { name: { en: 'Apricots', ar: 'مشمش' }, unit: 'kg', stock: 400, arriving: 0, price: 0.90, buyMax: 2000, imported: false },
+        sugar: { name: { en: 'Sugar', ar: 'سكر' }, unit: 'kg', stock: 500, arriving: 0, price: 0.80, buyMax: 2000, imported: true },
+        jar: { name: { en: 'Glass jars', ar: 'مرطبانات زجاج' }, unit: 'pc', stock: 5000, arriving: 3000, price: 0.35, buyMax: 6000, imported: true },
+        lid: { name: { en: 'Lids', ar: 'أغطية' }, unit: 'pc', stock: 6000, arriving: 3000, price: 0.05, buyMax: 10000, imported: true }
+      },
+      lines: {
+        cheese: { name: { en: 'Cheese line', ar: 'خط الجبنة' }, hours: 150 },
+        jar: { name: { en: 'Jar filling line', ar: 'خط تعبئة المرطبانات' }, hours: 110 }
+      },
+      labour: { regular: 2400, otMax: 400, otCost: 3.0 },
+      power: { grid: 1400, baseLoad: 600, genMax: 2500, genCost: 0.42 },
+      cash: { available: 30000, buffer: 8000 },
+      logistics: { domesticCap: 32000, domesticCost: 0.04, exportCap: 10000, exportCost: 0.12 },
+      storage: { coldCap: 20000 }
+    };
+  }
+
+  function clone(o) { return JSON.parse(JSON.stringify(o)); }
+
+  // ---------------------------------------------------------------------------------------
+  // The model. One column per decision, one row per constraint, named so results can be read.
+  // mode: 'balanced' | 'sales' | 'production' | 'finance'
+  // ---------------------------------------------------------------------------------------
+  function buildModel(d, mode) {
+    mode = mode || 'balanced';
+    var cols = [], c = [], rows = [], A = [], b = [], bins = [];
+    var P = d.products, M = d.materials, CH = d.channels;
+    function col(name, obj) { cols.push(name); c.push(obj || 0); return cols.length - 1; }
+    function row(name, coef, rhs) { rows.push(name); A.push(coef); b.push(rhs); }
+    var ix = { x: {}, s: {}, b: {}, inv: {}, short: {}, y: {} };
+    var p, i, m, ch;
+
+    var finance = mode === 'finance';
+    var cashRoom = Math.max(0, d.cash.available - d.cash.buffer) * (finance ? 0.5 : 1);
+
+    // Economic objective coefficients: price minus material cost (at buying price) minus logistics.
+    for (i = 0; i < P.length; i++) {
+      p = P[i];
+      var matCost = 0;
+      for (m in p.bom) if (M[m]) matCost += p.bom[m] * M[m].price;
+      p._matCost = matCost;
+      ix.x[p.id] = col('x:' + p.id, mode === 'production' ? 1 : -matCost);     // producing costs materials
+      ix.inv[p.id] = col('inv:' + p.id, mode === 'production' ? 0 : -(p.hold || 0));
+      ix.y[p.id] = col('y:' + p.id, mode === 'production' ? -3000 : 0);        // production-first hates changeovers
+      bins.push(ix.y[p.id]);
+      ix.s[p.id] = {}; ix.short[p.id] = {};
+      for (var k = 0; k < CH.length; k++) {
+        ch = CH[k];
+        var cc = p.ch[ch] || { price: 0, demand: 0, min: 0 };
+        if (mode === 'sales') cc = { price: cc.price, demand: cc.demand, min: cc.demand };   // sales promises everyone
+        var logi = ch === 'export' ? d.logistics.exportCost : d.logistics.domesticCost;
+        var gain = mode === 'sales' ? cc.price : mode === 'production' ? 0.001 * cc.price : (cc.price - logi);
+        ix.s[p.id][ch] = col('s:' + p.id + ':' + ch, gain);
+        // Missing a committed order hurts beyond the lost margin: lost goodwill, roughly half the price.
+        ix.short[p.id][ch] = col('short:' + p.id + ':' + ch, -(mode === 'production' ? 0.0005 : 0.5) * cc.price);
+      }
+    }
+    for (m in M) ix.b[m] = col('b:' + m, 0);          // buying is a cash event, not a profit event
+    var OT = col('ot', mode === 'production' ? 0 : -d.labour.otCost);
+    var GEN = col('gen', mode === 'production' ? 0 : -d.power.genCost);
+    var N = cols.length;
+    function z() { return new Float64Array(N); }
+
+    // Material balance: use <= stock + arriving + buy.
+    for (m in M) {
+      var r = z();
+      for (i = 0; i < P.length; i++) if (P[i].bom[m]) r[ix.x[P[i].id]] = P[i].bom[m];
+      r[ix.b[m]] = -1;
+      row('mat:' + m, r, M[m].stock + M[m].arriving);
+      var r2 = z(); r2[ix.b[m]] = 1; row('buymax:' + m, r2, M[m].buyMax);
+    }
+    // Line hours, including changeover hours for every product that runs.
+    for (var L in d.lines) {
+      var rl = z();
+      for (i = 0; i < P.length; i++) if (P[i].line === L) { rl[ix.x[P[i].id]] = P[i].hours / 1000; rl[ix.y[P[i].id]] = P[i].setup; }
+      row('line:' + L, rl, d.lines[L].hours);
+    }
+    // Produce only if the product runs (y = 1). M is the most the line could make of it alone.
+    for (i = 0; i < P.length; i++) {
+      p = P[i];
+      var cap = (d.lines[p.line] ? d.lines[p.line].hours : 0) * 1000 / Math.max(p.hours, 1e-6);
+      var ry = z(); ry[ix.x[p.id]] = 1; ry[ix.y[p.id]] = -cap; row('run:' + p.id, ry, 0);
+      var ry1 = z(); ry1[ix.y[p.id]] = 1; row('bin:' + p.id, ry1, 1);
+    }
+    // Labour: hours used <= regular + overtime; overtime capped. Finance-first forbids overtime.
+    var rL = z();
+    for (i = 0; i < P.length; i++) rL[ix.x[P[i].id]] = P[i].labour / 1000;
+    rL[OT] = -1; row('labour', rL, d.labour.regular);
+    var rOT = z(); rOT[OT] = 1; row('otmax', rOT, finance ? 0 : d.labour.otMax);
+    // Power: kWh used + base load <= grid + generator. Finance-first forbids the generator.
+    var rE = z();
+    for (i = 0; i < P.length; i++) rE[ix.x[P[i].id]] = P[i].kwh / 1000;
+    rE[GEN] = -1; row('power', rE, d.power.grid - d.power.baseLoad);
+    var rG = z(); rG[GEN] = 1; row('genmax', rG, finance ? 0 : d.power.genMax);
+    // Stock: inventory at week end = opening + produced - sold (two rows make an equality).
+    for (i = 0; i < P.length; i++) {
+      p = P[i];
+      var re = z(), rf = z();
+      re[ix.inv[p.id]] = -1; re[ix.x[p.id]] = 1; rf[ix.inv[p.id]] = 1; rf[ix.x[p.id]] = -1;
+      for (var k2 = 0; k2 < CH.length; k2++) { re[ix.s[p.id][CH[k2]]] = -1; rf[ix.s[p.id][CH[k2]]] = 1; }
+      row('stockA:' + p.id, re, -p.open); row('stockB:' + p.id, rf, p.open);
+      for (k2 = 0; k2 < CH.length; k2++) {
+        ch = CH[k2];
+        var cc2 = p.ch[ch] || { demand: 0, min: 0 };
+        if (mode === 'sales') cc2 = { demand: cc2.demand, min: cc2.demand };
+        var rd = z(); rd[ix.s[p.id][ch]] = 1; row('demand:' + p.id + ':' + ch, rd, cc2.demand);
+        var rm = z(); rm[ix.s[p.id][ch]] = -1; rm[ix.short[p.id][ch]] = -1; row('commit:' + p.id + ':' + ch, rm, -(cc2.min || 0));
+      }
+    }
+    // Cold storage holds cheese inventory only.
+    var rC = z();
+    for (i = 0; i < P.length; i++) if (P[i].cold) rC[ix.inv[P[i].id]] = 1;
+    row('cold', rC, d.storage.coldCap);
+    // Trucks: domestic units and export units each have a ceiling.
+    var rD = z(), rX = z();
+    for (i = 0; i < P.length; i++) for (var k3 = 0; k3 < CH.length; k3++) {
+      (CH[k3] === 'export' ? rX : rD)[ix.s[P[i].id][CH[k3]]] = 1;
+    }
+    row('trucks', rD, d.logistics.domesticCap); row('exportcap', rX, d.logistics.exportCap);
+    // Cash: purchases + overtime + fuel + freight this week must fit in what is in the bank above the buffer.
+    var rK = z();
+    for (m in M) rK[ix.b[m]] = M[m].price;
+    rK[OT] = d.labour.otCost; rK[GEN] = d.power.genCost;
+    for (i = 0; i < P.length; i++) for (var k4 = 0; k4 < CH.length; k4++) {
+      rK[ix.s[P[i].id][CH[k4]]] = CH[k4] === 'export' ? d.logistics.exportCost : d.logistics.domesticCost;
+    }
+    row('cash', rK, cashRoom);
+
+    return { c: c, A: A, b: b, cols: cols, rows: rows, bins: bins, ix: ix, OT: OT, GEN: GEN, cashRoom: cashRoom };
+  }
+
+  // Turn a solution vector into the numbers a GM reads. Always evaluated at true economics,
+  // whatever objective produced the plan: that is how department plans get compared honestly.
+  function evaluate(d, model, x) {
+    var P = d.products, M = d.materials, CH = d.channels, ix = model.ix;
+    var out = { products: [], materials: [], revenue: 0, matCost: 0, purchases: 0, otHours: 0, otCost: 0,
+      genKwh: 0, genCost: 0, logistics: 0, holding: 0, shortUnits: 0, commitUnits: 0, penalty: 0,
+      units: 0, sold: 0, labourHours: 0, kwh: d.power.baseLoad, runs: 0, coldUsed: 0, domesticUnits: 0, exportUnits: 0, lines: {} };
+    var i, m, k, ch, L;
+    for (L in d.lines) out.lines[L] = { hours: 0, setup: 0, cap: d.lines[L].hours };
+    for (i = 0; i < P.length; i++) {
+      var p = P[i], xp = x[ix.x[p.id]], pr = { id: p.id, produce: xp, sell: {}, short: {}, inv: x[ix.inv[p.id]], runs: x[ix.y[p.id]] > 0.5, soldTotal: 0, revenue: 0, demandTotal: 0, minTotal: 0, shortTotal: 0 };
+      out.units += xp; out.matCost += xp * p._matCost; out.labourHours += xp * p.labour / 1000; out.kwh += xp * p.kwh / 1000;
+      if (pr.runs) { out.runs++; out.lines[p.line].setup += p.setup; }
+      out.lines[p.line].hours += xp * p.hours / 1000;
+      out.holding += pr.inv * (p.hold || 0);
+      if (p.cold) out.coldUsed += pr.inv;
+      for (k = 0; k < CH.length; k++) {
+        ch = CH[k];
+        var cc = p.ch[ch] || { price: 0, demand: 0, min: 0 };
+        var s = x[ix.s[p.id][ch]], sh = Math.max(0, (cc.min || 0) - s);   // promises judged against the real commitments
+        pr.sell[ch] = s; pr.short[ch] = sh; pr.soldTotal += s; pr.revenue += s * cc.price; pr.demandTotal += cc.demand; pr.minTotal += cc.min || 0; pr.shortTotal += sh;
+        out.revenue += s * cc.price; out.sold += s; out.shortUnits += sh; out.commitUnits += cc.min || 0; out.penalty += sh * 0.5 * cc.price;
+        if (ch === 'export') { out.exportUnits += s; out.logistics += s * d.logistics.exportCost; } else { out.domesticUnits += s; out.logistics += s * d.logistics.domesticCost; }
+      }
+      out.products.push(pr);
+    }
+    for (m in M) {
+      var use = 0;
+      for (i = 0; i < P.length; i++) if (P[i].bom[m]) use += P[i].bom[m] * x[ix.x[P[i].id]];
+      var buy = x[ix.b[m]];
+      out.purchases += buy * M[m].price;
+      out.materials.push({ id: m, use: use, buy: buy, have: M[m].stock + M[m].arriving, left: M[m].stock + M[m].arriving + buy - use, spend: buy * M[m].price });
+    }
+    out.otHours = x[model.OT]; out.otCost = out.otHours * d.labour.otCost;
+    out.genKwh = x[model.GEN]; out.genCost = out.genKwh * d.power.genCost;
+    out.profit = out.revenue - out.matCost - out.otCost - out.genCost - out.logistics - out.holding;
+    out.score = out.profit - out.penalty;   // what the balanced plan actually maximises
+    out.cashOut = out.purchases + out.otCost + out.genCost + out.logistics;
+    out.cashLeft = d.cash.available - out.cashOut;
+    out.service = out.commitUnits > 0 ? 1 - out.shortUnits / out.commitUnits : 1;
+    out.fill = out.sold / Math.max(1, sum(P, function (p) { return sum(CH, function (ch) { return (p.ch[ch] || { demand: 0 }).demand; }); }));
+    out.labourUse = (out.labourHours) / Math.max(1, d.labour.regular);
+    out.gridKwh = Math.min(out.kwh, d.power.grid);
+    return out;
+  }
+  function sum(arr, f) { var t = 0; for (var i = 0; i < arr.length; i++) t += f(arr[i]); return t; }
+
+  function solve(d, mode) {
+    var model = buildModel(d, mode);
+    var r = solveMILP(model.c, model.A, model.b, model.bins);
+    if (r.status !== 'optimal') return { status: r.status, mode: mode || 'balanced' };
+    var ev = evaluate(d, model, r.x);
+    ev.status = 'optimal'; ev.mode = mode || 'balanced'; ev.objective = r.z; ev.x = r.x; ev.model = model;
+    return ev;
+  }
+
+  // ---------------------------------------------------------------------------------------
+  // Bottlenecks: relax each resource by 10% and see what the week's profit does.
+  // "value" is profit gained per extra unit of the resource; "tight" means it is binding.
+  // ---------------------------------------------------------------------------------------
+  function bottlenecks(d, base) {
+    base = base || solve(d, 'balanced');
+    var list = [], L, m;
+    function test(key, kind, unit, apply) {
+      var d2 = clone(d), delta = apply(d2);
+      if (!(delta > 0)) return;
+      var r = solve(d2, 'balanced');
+      if (r.status !== 'optimal') return;
+      var gain = r.profit - base.profit;
+      list.push({ key: key, kind: kind, unit: unit, delta: delta, gain: gain, value: gain / delta, tight: gain > 1e-3 });
+    }
+    for (L in d.lines) test(L, 'line', 'h', function (d2) { var dl = Math.max(1, d2.lines[L].hours * 0.1); d2.lines[L].hours += dl; return dl; });
+    test('labour', 'labour', 'h', function (d2) { var dl = Math.max(1, d2.labour.regular * 0.1); d2.labour.regular += dl; return dl; });
+    test('power', 'power', 'kWh', function (d2) { var dl = Math.max(1, d2.power.grid * 0.1); d2.power.grid += dl; return dl; });
+    test('cash', 'cash', d.currency, function (d2) { var dl = Math.max(1, d2.cash.available * 0.1); d2.cash.available += dl; return dl; });
+    test('trucks', 'logistics', 'pc', function (d2) { var dl = Math.max(1, d2.logistics.domesticCap * 0.1); d2.logistics.domesticCap += dl; return dl; });
+    test('exportcap', 'logistics', 'pc', function (d2) { var dl = Math.max(1, d2.logistics.exportCap * 0.1); d2.logistics.exportCap += dl; return dl; });
+    test('cold', 'storage', 'pc', function (d2) { var dl = Math.max(1, d2.storage.coldCap * 0.1); d2.storage.coldCap += dl; return dl; });
+    for (m in d.materials) test(m, 'material', d.materials[m].unit, function (d2) {
+      var M = d2.materials[m], dl = Math.max(1, (M.stock + M.arriving + M.buyMax) * 0.1); M.buyMax += dl; return dl;
+    });
+    test('demand', 'market', 'pc', function (d2) {
+      var dl = 0;
+      d2.products.forEach(function (p) { d2.channels.forEach(function (ch) { if (p.ch[ch]) { var inc = p.ch[ch].demand * 0.1; p.ch[ch].demand += inc; dl += inc; } }); });
+      return dl;
+    });
+    list.sort(function (a, b) { return b.gain - a.gain; });
+    return list;
+  }
+
+  // Each department's instinct, run as the plan, then judged by the same economics.
+  function departmentPlans(d) {
+    return { balanced: solve(d, 'balanced'), sales: solve(d, 'sales'), production: solve(d, 'production'), finance: solve(d, 'finance') };
+  }
+
+  // What-if scenarios. Each returns the change it made, applied to a copy of the data.
+  var SCENARIOS = {
+    powercut: function (d) { d.power.grid *= 0.5; },
+    devalue: function (d) {
+      // Prices are in hard currency. A 20% fall in the pound shows up as lower domestic prices and
+      // cheaper local inputs; exports and imported inputs do not move.
+      d.products.forEach(function (p) { ['retail', 'wholesale'].forEach(function (ch) { if (p.ch[ch]) p.ch[ch].price /= 1.2; }); });
+      for (var m in d.materials) if (!d.materials[m].imported) d.materials[m].price /= 1.2;
+    },
+    shiplate: function (d) { for (var m in d.materials) if (d.materials[m].imported) d.materials[m].arriving = 0; },
+    bigexport: function (d) { d.products.forEach(function (p) { if (p.ch.export) { p.ch.export.demand *= 2; p.ch.export.min = Math.round(p.ch.export.demand * 0.5); } }); },
+    truckdown: function (d) { d.logistics.domesticCap *= 0.7; },
+    latepayer: function (d) { d.cash.available *= 0.7; }
+  };
+  function applyScenarios(d, keys) {
+    var d2 = clone(d);
+    keys.forEach(function (k) { if (SCENARIOS[k]) SCENARIOS[k](d2); });
+    return d2;
+  }
+
+  var api = { simplex: simplex, solveMILP: solveMILP, sampleData: sampleData, buildModel: buildModel, evaluate: evaluate,
+    solve: solve, bottlenecks: bottlenecks, departmentPlans: departmentPlans, SCENARIOS: SCENARIOS, applyScenarios: applyScenarios, clone: clone, CHANNELS: CHANNELS };
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+  root.SkyEngine = api;
+})(typeof window !== 'undefined' ? window : globalThis);
+
+// Sky Joud distribution engine. Pure logic, no DOM. Needs SkyEngine (engine.js) for the simplex.
+//
+// The GM's distribution problem for one week: which trucks go to which region with what, who gets
+// product when there is not enough, whom to sell on credit, and whether the cash customers pay for
+// the fuel that reaches the credit customers. Trips are whole numbers; everything else is continuous.
+(function (root) {
+  'use strict';
+  var SE = root.SkyEngine || (typeof require === 'function' ? require('./engine.js') : null);
+  var simplex = SE.simplex, clone = SE.clone;
+
+  // General-integer branch and bound on top of the simplex. Depth-first, down-branch first (fewer
+  // trips is always feasible), incumbent from rounding the relaxation down, node cap so the page
+  // never hangs; at the cap the best plan found so far is returned.
+  function solveMIP(c, A, b, ints, cap, quick) {
+    cap = cap || (quick ? 60 : 200);
+    var n = c.length, lps = 0, best = null;
+    function lp(A2, b2) { lps++; return simplex(c, A2, b2); }
+    var root_ = lp(A, b);
+    if (root_.status !== 'optimal') return root_;
+    function pickFrac(r) { var pick = -1, most = 1e-6; for (var t = 0; t < ints.length; t++) { var v = r.x[ints[t]], d = Math.abs(v - Math.round(v)); if (d > most) { most = d; pick = ints[t]; } } return pick; }
+    function fixed(roundFn) {                 // incumbent: every integer fixed at a rounding of the relaxation
+      var A0 = A.slice(), b0 = b.slice();
+      ints.forEach(function (j) { var f = roundFn(root_.x[j]); var r1 = new Float64Array(n); r1[j] = 1; A0.push(r1); b0.push(f); var r2 = new Float64Array(n); r2[j] = -1; A0.push(r2); b0.push(-f); });
+      var r = lp(A0, b0); if (r.status === 'optimal' && (!best || r.z > best.z)) best = r;
+    }
+    fixed(function (v) { return Math.floor(v + 1e-9); });
+    fixed(function (v) { return v - Math.floor(v) > 0.3 ? Math.ceil(v - 1e-9) : Math.floor(v + 1e-9); });
+    fixed(function (v) { return Math.ceil(v - 1e-9); });
+    // Dive: fix the most nearly whole trip count, re-solve, repeat. Usually the best start.
+    (function () {
+      var A0 = A.slice(), b0 = b.slice(), r = root_, done = {};
+      for (var step = 0; step < ints.length && r.status === 'optimal'; step++) {
+        var pick = -1, least = Infinity;
+        for (var t = 0; t < ints.length; t++) { var j = ints[t]; if (done[j]) continue; var v = r.x[j], dd = Math.abs(v - Math.round(v)); if (dd < least) { least = dd; pick = j; } }
+        if (pick < 0) break;
+        var f = Math.round(r.x[pick]); done[pick] = true;
+        var r1 = new Float64Array(n); r1[pick] = 1; A0.push(r1); b0.push(f); var r2 = new Float64Array(n); r2[pick] = -1; A0.push(r2); b0.push(-f);
+        if (least < 1e-6) continue;           // already whole: fixing it costs nothing, no LP needed
+        r = lp(A0, b0);
+      }
+      if (r.status === 'optimal' && pickFrac(r) < 0 && (!best || r.z > best.z)) best = r;
+    })();
+    // Best-first: always expand the open node with the highest bound.
+    var open = [{ A: A, b: b, r: root_ }], proven = false;
+    while (open.length) {
+      open.sort(function (p, q) { return p.r.z - q.r.z; });
+      var node = open.pop();
+      if (best && node.r.z <= best.z + 1e-7) { proven = true; break; }     // nothing left can beat the incumbent
+      var pick = pickFrac(node.r);
+      if (pick < 0) { best = node.r; continue; }
+      if (lps >= cap) break;
+      var v0 = node.r.x[pick], dn = new Float64Array(n), up = new Float64Array(n); dn[pick] = 1; up[pick] = -1;
+      var cA = node.A.concat([dn]), cb = node.b.concat([Math.floor(v0)]), rd = lp(cA, cb);
+      if (rd.status === 'optimal' && (!best || rd.z > best.z + 1e-7)) open.push({ A: cA, b: cb, r: rd });
+      var uA = node.A.concat([up]), ub = node.b.concat([-Math.ceil(v0)]), ru = lp(uA, ub);
+      if (ru.status === 'optimal' && (!best || ru.z > best.z + 1e-7)) open.push({ A: uA, b: ub, r: ru });
+    }
+    if (!open.length) proven = true;
+    var bound = open.length ? open[open.length - 1].r.z : (best ? best.z : root_.z);
+    if (!best) { solveMIP.nodes = lps; return { status: 'infeasible' }; }
+    // Local search when not proven: nudge each trip count by one, keep improvements, repeat.
+    if (!proven) {
+      var improved = true, rounds = 0;
+      while (improved && rounds++ < (quick ? 1 : 3)) {
+        improved = false;
+        for (var t = 0; t < ints.length; t++) {
+          var j = ints[t], cur = Math.round(best.x[j]);
+          for (var dlt = -1; dlt <= 1; dlt += 2) {
+            var val = cur + dlt; if (val < 0) continue;
+            var A1 = A.slice(), b1 = b.slice();
+            ints.forEach(function (jj) { var f = jj === j ? val : Math.round(best.x[jj]); var q1 = new Float64Array(n); q1[jj] = 1; A1.push(q1); b1.push(f); var q2 = new Float64Array(n); q2[jj] = -1; A1.push(q2); b1.push(-f); });
+            var rr = lp(A1, b1);
+            if (rr.status === 'optimal' && rr.z > best.z + 1e-6) { best = rr; improved = true; }
+          }
+        }
+      }
+    }
+    solveMIP.nodes = lps;
+    best.proven = proven; best.bound = Math.max(bound, best.z);
+    return best;
+  }
+
+  // ---------------------------------------------------------------------------------------
+  // Sample data. EXAMPLE FIGURES: a Damascus depot serving eight regions. Every number is to be
+  // replaced by the real one. Governorate ids match the map.
+  // ---------------------------------------------------------------------------------------
+  function sampleData() {
+    function ch(price, demand, min) { return { price: price, demand: demand, min: min || 0 }; }
+    return {
+      v: 1, currency: 'USD', week: '',
+      products: [
+        { id: 'tri', name: { en: 'Triangle cheese (case of 24)', ar: 'جبنة مثلثات (كرتونة 24)' }, cold: true, kg: 8, cost: 22, avail: 1100 },
+        { id: 'spread', name: { en: 'Spreadable cheese (case of 12)', ar: 'جبنة قابلة للدهن (كرتونة 12)' }, cold: true, kg: 3.5, cost: 12, avail: 900 },
+        { id: 'makdous', name: { en: 'Makdous (case of 12)', ar: 'مكدوس (كرتونة 12)' }, cold: false, kg: 11, cost: 50, avail: 450 },
+        { id: 'pickles', name: { en: 'Pickles (case of 12)', ar: 'مخلل (كرتونة 12)' }, cold: false, kg: 10, cost: 18, avail: 700 },
+        { id: 'jam', name: { en: 'Jam (case of 12)', ar: 'مربى (كرتونة 12)' }, cold: false, kg: 7, cost: 24, avail: 500 },
+        { id: 'partner', name: { en: 'Partner brand pasta (case of 20)', ar: 'معكرونة شريك (كرتونة 20)' }, cold: false, kg: 10, cost: 9.5, avail: 1500 }
+      ],
+      routes: [
+        { id: 'dam', name: { en: 'Damascus city', ar: 'مدينة دمشق' }, govs: ['damascus'], hours: 2, km: 40, fees: 0, cashShare: 0.6, creditLimit: 24000,
+          d: { tri: ch(30, 420, 200), spread: ch(17, 350, 150), makdous: ch(66, 120, 50), pickles: ch(26, 220, 80), jam: ch(33, 160, 60), partner: ch(11, 500, 200) } },
+        { id: 'rif', name: { en: 'Rural Damascus & Quneitra', ar: 'ريف دمشق والقنيطرة' }, govs: ['rif', 'quneitra'], hours: 4, km: 130, fees: 10, cashShare: 0.5, creditLimit: 12000,
+          d: { tri: ch(29, 260, 100), spread: ch(16.5, 200, 80), makdous: ch(64, 70, 20), pickles: ch(25, 160, 50), jam: ch(32, 110, 30), partner: ch(10.8, 350, 100) } },
+        { id: 'south', name: { en: 'Daraa & Suwayda', ar: 'درعا والسويداء' }, govs: ['daraa', 'suwayda'], hours: 6, km: 250, fees: 25, cashShare: 0.4, creditLimit: 11000,
+          d: { tri: ch(30, 150, 60), spread: ch(17, 120, 40), makdous: ch(66, 40, 0), pickles: ch(26, 110, 30), jam: ch(33, 70, 0), partner: ch(11, 250, 50) } },
+        { id: 'homs', name: { en: 'Homs', ar: 'حمص' }, govs: ['homs'], hours: 5, km: 330, fees: 30, cashShare: 0.4, creditLimit: 11000,
+          d: { tri: ch(31, 220, 100), spread: ch(17.5, 180, 60), makdous: ch(68, 60, 20), pickles: ch(27, 150, 40), jam: ch(34, 100, 30), partner: ch(11.2, 300, 80) } },
+        { id: 'hama', name: { en: 'Hama & Idlib', ar: 'حماة وإدلب' }, govs: ['hama', 'idlib'], hours: 7, km: 450, fees: 40, cashShare: 0.35, creditLimit: 8000,
+          d: { tri: ch(31, 180, 60), spread: ch(17.5, 150, 40), makdous: ch(68, 50, 0), pickles: ch(27, 130, 30), jam: ch(34, 80, 0), partner: ch(11.2, 280, 50) } },
+        { id: 'coast', name: { en: 'Latakia & Tartus', ar: 'اللاذقية وطرطوس' }, govs: ['latakia', 'tartus'], hours: 9, km: 600, fees: 50, cashShare: 0.5, creditLimit: 11000,
+          d: { tri: ch(32, 260, 100), spread: ch(18, 220, 80), makdous: ch(70, 80, 30), pickles: ch(28, 160, 40), jam: ch(35, 120, 40), partner: ch(11.5, 300, 60) } },
+        { id: 'aleppo', name: { en: 'Aleppo', ar: 'حلب' }, govs: ['aleppo'], hours: 11, km: 720, fees: 60, cashShare: 0.3, creditLimit: 18000,
+          d: { tri: ch(33, 400, 150), spread: ch(18.5, 320, 100), makdous: ch(72, 100, 30), pickles: ch(28, 220, 60), jam: ch(35, 160, 40), partner: ch(11.5, 500, 100) } },
+        { id: 'east', name: { en: 'Raqqa, Deir ez-Zor & Hasakeh', ar: 'الرقة ودير الزور والحسكة' }, govs: ['raqqa', 'deir', 'hasakeh'], hours: 16, km: 1100, fees: 120, cashShare: 0.7, creditLimit: 2500,
+          d: { tri: ch(36, 200, 0), spread: ch(20, 150, 0), makdous: ch(78, 40, 0), pickles: ch(31, 120, 0), jam: ch(38, 80, 0), partner: ch(12.5, 300, 0) } }
+      ],
+      trucks: {
+        reefer: { name: { en: 'Refrigerated 3 t', ar: 'مبرّدة 3 طن' }, cold: true, count: 2, capKg: 2800, hoursEach: 50, fuelLkm: 0.14, wearKm: 0.05 },
+        dry5: { name: { en: 'Dry 5 t', ar: 'جافة 5 طن' }, cold: false, count: 2, capKg: 4800, hoursEach: 55, fuelLkm: 0.18, wearKm: 0.06 },
+        dry10: { name: { en: 'Dry 10 t', ar: 'جافة 10 طن' }, cold: false, count: 1, capKg: 9500, hoursEach: 55, fuelLkm: 0.30, wearKm: 0.08 }
+      },
+      ops: { fuelPrice: 1.1, driverHour: 1.5, loadingHours: 1 },
+      cash: { available: 3000 }
+    };
+  }
+
+  function tripCost(d, r, v) {
+    var T = d.trucks[v];
+    return r.km * (T.fuelLkm * d.ops.fuelPrice + T.wearKm) + (r.fees || 0) + (r.hours + d.ops.loadingHours) * d.ops.driverHour;
+  }
+
+  // mode: 'balanced' | 'sales' | 'fleet' | 'finance'
+  function buildModel(d, mode) {
+    mode = mode || 'balanced';
+    var cols = [], c = [], rows = [], A = [], b = [], ints = [];
+    function col(name, obj) { cols.push(name); c.push(obj || 0); return cols.length - 1; }
+    function row(name, coef, rhs) { rows.push(name); A.push(coef); b.push(rhs); }
+    var P = d.products, R = d.routes, V = Object.keys(d.trucks);
+    var ix = { cases: {}, trips: {}, short: {} };
+    var p, r, v, i, j, k;
+    for (i = 0; i < P.length; i++) {
+      p = P[i]; ix.cases[p.id] = {}; ix.short[p.id] = {};
+      for (j = 0; j < R.length; j++) {
+        r = R[j]; var cc = r.d[p.id] || { price: 0, demand: 0, min: 0 };
+        // Finance-first sells only to the customers who pay on delivery; promises to the rest break.
+        if (mode === 'finance') cc = { price: cc.price, demand: cc.demand * r.cashShare, min: cc.min };
+        var min = mode === 'sales' ? cc.demand : (cc.min || 0);
+        var margin = mode === 'fleet' ? 0 : (cc.price - p.cost);
+        ix.cases[p.id][r.id] = {};
+        for (k = 0; k < V.length; k++) {
+          v = V[k];
+          if (p.cold && !d.trucks[v].cold) continue;                       // cheese rides cold only
+          ix.cases[p.id][r.id][v] = col('c:' + p.id + ':' + r.id + ':' + v, margin);
+        }
+        ix.short[p.id][r.id] = col('short:' + p.id + ':' + r.id, -0.5 * cc.price);
+        ix.short[p.id][r.id + ':min'] = min;
+      }
+    }
+    for (j = 0; j < R.length; j++) {
+      r = R[j]; ix.trips[r.id] = {};
+      for (k = 0; k < V.length; k++) { v = V[k]; ix.trips[r.id][v] = col('t:' + r.id + ':' + v, -tripCost(d, r, v)); ints.push(ix.trips[r.id][v]); }
+    }
+    var N = cols.length;
+    function z() { return new Float64Array(N); }
+    // Stock per product.
+    for (i = 0; i < P.length; i++) {
+      p = P[i]; var rs = z();
+      for (j = 0; j < R.length; j++) for (v in ix.cases[p.id][R[j].id]) rs[ix.cases[p.id][R[j].id][v]] = 1;
+      row('stock:' + p.id, rs, p.avail);
+    }
+    // Demand ceilings and soft commitments.
+    for (i = 0; i < P.length; i++) for (j = 0; j < R.length; j++) {
+      p = P[i]; r = R[j]; var cc2 = r.d[p.id] || { demand: 0, min: 0 };
+      var rd = z(), rm = z();
+      for (v in ix.cases[p.id][r.id]) { rd[ix.cases[p.id][r.id][v]] = 1; rm[ix.cases[p.id][r.id][v]] = -1; }
+      rm[ix.short[p.id][r.id]] = -1;
+      row('demand:' + p.id + ':' + r.id, rd, mode === 'finance' ? cc2.demand * r.cashShare : cc2.demand);
+      row('commit:' + p.id + ':' + r.id, rm, -ix.short[p.id][r.id + ':min']);
+    }
+    // Load per route and truck type: kg on board <= capacity x trips.
+    for (j = 0; j < R.length; j++) for (k = 0; k < V.length; k++) {
+      r = R[j]; v = V[k]; var rl = z();
+      for (i = 0; i < P.length; i++) if (ix.cases[P[i].id][r.id][v] !== undefined) rl[ix.cases[P[i].id][r.id][v]] = P[i].kg;
+      rl[ix.trips[r.id][v]] = -d.trucks[v].capKg;
+      row('load:' + r.id + ':' + v, rl, 0);
+    }
+    // Hours per truck type.
+    for (k = 0; k < V.length; k++) {
+      v = V[k]; var rh = z();
+      for (j = 0; j < R.length; j++) rh[ix.trips[R[j].id][v]] = R[j].hours + d.ops.loadingHours;
+      row('hours:' + v, rh, d.trucks[v].count * d.trucks[v].hoursEach);
+    }
+    // Credit per route: the part not paid on delivery must fit the limit. Finance-first allows none.
+    for (j = 0; j < R.length; j++) {
+      r = R[j]; var rc = z();
+      var share = mode === 'finance' ? 1 : r.cashShare;
+      for (i = 0; i < P.length; i++) for (v in ix.cases[P[i].id][r.id]) rc[ix.cases[P[i].id][r.id][v]] = (1 - share) * (r.d[P[i].id] || { price: 0 }).price;
+      row('credit:' + r.id, rc, r.creditLimit);
+    }
+    // Cash: fuel, fees and drivers this week are paid from cash in hand plus what is collected on delivery.
+    var rk = z();
+    for (j = 0; j < R.length; j++) {
+      r = R[j];
+      for (k = 0; k < V.length; k++) rk[ix.trips[r.id][V[k]]] = tripCost(d, r, V[k]);
+      for (i = 0; i < P.length; i++) for (v in ix.cases[P[i].id][r.id]) rk[ix.cases[P[i].id][r.id][v]] = -(mode === 'finance' ? 1 : r.cashShare) * (r.d[P[i].id] || { price: 0 }).price;
+    }
+    row('cash', rk, Math.max(0, d.cash.available));
+    return { c: c, A: A, b: b, cols: cols, rows: rows, ints: ints, ix: ix, mode: mode };
+  }
+
+  function evaluate(d, model, x) {
+    var P = d.products, R = d.routes, V = Object.keys(d.trucks), ix = model.ix;
+    var out = { routes: [], products: [], trucks: {}, revenue: 0, cogs: 0, freight: 0, cashIn: 0, credit: 0, trips: 0, km: 0, cases: 0, kg: 0,
+      shortUnits: 0, commitUnits: 0, penalty: 0, demandCases: 0 };
+    var i, j, k, v, p, r;
+    for (k = 0; k < V.length; k++) out.trucks[V[k]] = { trips: 0, hours: 0, cap: d.trucks[V[k]].count * d.trucks[V[k]].hoursEach, kg: 0, kgCap: 0 };
+    for (i = 0; i < P.length; i++) out.products.push({ id: P[i].id, shipped: 0, avail: P[i].avail, demand: 0, short: 0, cuts: [] });
+    for (j = 0; j < R.length; j++) {
+      r = R[j];
+      var o = { id: r.id, trips: {}, tripsTotal: 0, cases: {}, casesTotal: 0, kg: 0, kgCap: 0, revenue: 0, cogs: 0, freight: 0, cashIn: 0, credit: 0, demand: 0, short: 0, commit: 0 };
+      for (k = 0; k < V.length; k++) {
+        v = V[k]; var tr = x[ix.trips[r.id][v]];
+        o.trips[v] = tr; o.tripsTotal += tr; o.freight += tr * tripCost(d, r, v); o.kgCap += tr * d.trucks[v].capKg;
+        out.trucks[v].trips += tr; out.trucks[v].hours += tr * (r.hours + d.ops.loadingHours); out.trucks[v].kgCap += tr * d.trucks[v].capKg;
+        out.km += tr * r.km;
+      }
+      for (i = 0; i < P.length; i++) {
+        p = P[i]; var cc = r.d[p.id] || { price: 0, demand: 0, min: 0 }, q = 0;
+        for (v in ix.cases[p.id][r.id]) { var qv = x[ix.cases[p.id][r.id][v]]; q += qv; out.trucks[v].kg += qv * p.kg; }
+        o.cases[p.id] = q; o.casesTotal += q; o.kg += q * p.kg; o.revenue += q * cc.price; o.cogs += q * p.cost;
+        var sh0 = model.mode === 'finance' ? 1 : r.cashShare;
+        o.cashIn += q * cc.price * sh0; o.credit += q * cc.price * (1 - sh0); o.demand += cc.demand; o.commit += cc.min || 0;
+        var sh = Math.max(0, (cc.min || 0) - q); o.short += sh; out.penalty += 0.5 * cc.price * sh;
+        out.products[i].shipped += q; out.products[i].demand += cc.demand;
+        if (cc.demand - q > 0.5) out.products[i].cuts.push({ route: r.id, cut: cc.demand - q, committed: sh, margin: cc.price - p.cost });
+      }
+      o.margin = o.revenue - o.cogs - o.freight;
+      o.fill = o.demand > 0 ? o.casesTotal / o.demand : 1;
+      o.loadFactor = o.kgCap > 0 ? o.kg / o.kgCap : 0;
+      out.routes.push(o);
+      out.revenue += o.revenue; out.cogs += o.cogs; out.freight += o.freight; out.cashIn += o.cashIn; out.credit += o.credit;
+      out.trips += o.tripsTotal; out.cases += o.casesTotal; out.kg += o.kg; out.shortUnits += o.short; out.commitUnits += o.commit; out.demandCases += o.demand;
+    }
+    out.products.forEach(function (pp) { pp.short = pp.demand - pp.shipped; pp.cuts.sort(function (a, b) { return b.cut - a.cut; }); });
+    out.profit = out.revenue - out.cogs - out.freight;
+    out.score = out.profit - out.penalty;
+    out.service = out.commitUnits > 0 ? 1 - out.shortUnits / out.commitUnits : 1;
+    out.fill = out.demandCases > 0 ? out.cases / out.demandCases : 1;
+    out.cashOut = out.freight;
+    out.cashNet = out.cashIn - out.freight;
+    return out;
+  }
+
+  // relaxed: trips continuous (one LP). quick: a smaller search, for plans that only illustrate.
+  function solve(d, mode, relaxed, quick) {
+    var model = buildModel(d, mode);
+    var r = relaxed ? simplex(model.c, model.A, model.b) : solveMIP(model.c, model.A, model.b, model.ints, 0, quick);
+    if (r.status !== 'optimal') return { status: r.status, mode: mode || 'balanced' };
+    var ev = evaluate(d, model, r.x);
+    ev.status = 'optimal'; ev.mode = mode || 'balanced'; ev.objective = r.z; ev.x = r.x; ev.model = model; ev.proven = relaxed ? true : !!r.proven; ev.bound = relaxed ? r.z : r.bound;
+    return ev;
+  }
+
+  // Bottlenecks on the relaxation (trips continuous): one LP each, so the page stays quick, and the
+  // marginal value of a resource is a continuous idea anyway.
+  function bottlenecks(d) {
+    var base = solve(d, 'balanced', true), list = [], v, i, j;
+    if (base.status !== 'optimal') return list;
+    function test(key, kind, unit, apply) {
+      var d2 = clone(d), delta = apply(d2);
+      if (!(delta > 0)) return;
+      var r = solve(d2, 'balanced', true);
+      if (r.status !== 'optimal') return;
+      var gain = r.score - base.score;
+      list.push({ key: key, kind: kind, unit: unit, delta: delta, gain: gain, value: gain / delta, tight: gain > 1e-3 });
+    }
+    for (v in d.trucks) (function (v) { test(v, 'truck', 'h', function (d2) { var dl = Math.max(1, d2.trucks[v].count * d2.trucks[v].hoursEach * 0.1); d2.trucks[v].hoursEach += dl / Math.max(1, d2.trucks[v].count); return dl; }); })(v);
+    for (i = 0; i < d.products.length; i++) (function (i) { test(d.products[i].id, 'product', 'case', function (d2) { var dl = Math.max(1, d2.products[i].avail * 0.1); d2.products[i].avail += dl; return dl; }); })(i);
+    for (j = 0; j < d.routes.length; j++) (function (j) { test(d.routes[j].id, 'credit', d.currency, function (d2) { var dl = Math.max(1, d2.routes[j].creditLimit * 0.1); d2.routes[j].creditLimit += dl; return dl; }); })(j);
+    test('cash', 'cash', d.currency, function (d2) { var dl = Math.max(1, d2.cash.available * 0.1); d2.cash.available += dl; return dl; });
+    test('demand', 'market', 'case', function (d2) { var dl = 0; d2.routes.forEach(function (r) { for (var p in r.d) { var inc = r.d[p].demand * 0.1; r.d[p].demand += inc; dl += inc; } }); return dl; });
+    list.sort(function (a, b) { return b.gain - a.gain; });
+    return list;
+  }
+
+  function departmentPlans(d) {
+    return { balanced: solve(d, 'balanced'), sales: solve(d, 'sales', false, true), fleet: solve(d, 'fleet', false, true), finance: solve(d, 'finance', false, true) };
+  }
+
+  var SCENARIOS = {
+    fuel30: function (d) { d.ops.fuelPrice *= 1.3; },
+    detour: function (d) { d.routes.forEach(function (r) { if (r.id === 'aleppo' || r.id === 'hama' || (r.govs || []).indexOf('aleppo') >= 0) { r.hours *= 1.6; r.km *= 1.4; } }); },
+    reeferdown: function (d) { for (var v in d.trucks) if (d.trucks[v].cold) { d.trucks[v].count = Math.max(0, d.trucks[v].count - 1); break; } },
+    cheeseshort: function (d) { d.products.forEach(function (p) { if (p.cold) p.avail *= 0.6; }); },
+    creditfreeze: function (d) { var big = null; d.routes.forEach(function (r) { if (!big || r.creditLimit > big.creditLimit) big = r; }); if (big) big.creditLimit = 0; },
+    bigorder: function (d) { d.routes.forEach(function (r) { if (r.hours >= 9) for (var p in r.d) { r.d[p].demand *= 2; r.d[p].min = Math.round(r.d[p].demand * 0.5); } }); }
+  };
+  function applyScenarios(d, keys) { var d2 = clone(d); keys.forEach(function (k) { if (SCENARIOS[k]) SCENARIOS[k](d2); }); return d2; }
+
+  var api = { solveMIP: solveMIP, sampleData: sampleData, buildModel: buildModel, evaluate: evaluate, solve: solve, bottlenecks: bottlenecks,
+    departmentPlans: departmentPlans, SCENARIOS: SCENARIOS, applyScenarios: applyScenarios, tripCost: tripCost, clone: clone };
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+  root.DistEngine = api;
+})(typeof window !== 'undefined' ? window : globalThis);
+
+const MAP = {"W":800,"H":734.0,"paths":{"quneitra":"M14.4,586.1L20.7,589.7L18.8,594.0L20.0,598.2L22.1,595.8L28.9,597.1L27.6,610.5L30.9,614.9L26.9,629.8L31.7,640.6L25.3,639.5L26.3,646.2L4.1,670.8L13.3,658.6L15.2,648.7L19.8,641.5L16.3,634.8L15.1,618.9L10.6,617.0L12.8,605.6L10.1,603.9L9.6,597.0L5.4,593.5L9.5,587.6L4.9,584.4L10.4,580.7L11.7,573.8L17.6,570.2L17.6,573.8L12.8,580.0L14.4,586.1Z","homs":"M80.3,395.8L70.4,386.2L64.7,395.1L46.7,394.7L47.5,389.3L55.7,374.4L66.1,363.5L67.8,356.1L70.9,355.0L70.5,358.8L74.2,362.5L77.5,359.5L83.7,362.2L92.8,347.4L95.8,347.8L95.2,351.3L100.6,354.9L138.3,343.7L143.5,346.6L150.2,360.9L166.3,351.1L170.9,353.0L176.1,348.6L184.1,353.7L188.6,345.7L193.2,345.6L195.1,342.7L208.3,342.4L213.3,345.8L214.9,332.9L222.6,328.0L242.1,323.1L251.9,327.7L255.9,338.7L272.8,355.3L276.3,352.1L280.6,339.5L303.0,326.4L302.8,317.9L309.8,303.3L310.0,284.5L356.0,286.0L423.1,304.0L435.2,313.8L446.6,334.9L447.4,349.8L535.0,476.4L311.7,614.2L262.7,574.1L231.4,556.1L223.3,544.9L219.2,534.5L192.0,509.5L184.2,495.4L175.7,493.9L161.8,485.5L137.9,453.6L128.3,457.3L113.1,454.8L105.8,457.6L100.9,448.4L103.2,443.0L95.6,435.2L96.4,425.0L87.3,418.9L85.4,414.5L73.6,414.7L71.7,411.6L79.4,405.8L80.0,399.6L85.7,399.4L86.2,394.8L80.3,395.8Z","tartus":"M46.7,394.7L29.6,391.8L17.3,351.6L21.3,337.3L19.8,324.5L28.7,311.5L25.0,302.2L36.3,308.3L57.4,305.3L63.7,307.8L64.2,333.5L60.8,337.0L49.7,340.2L50.6,344.1L64.5,345.4L70.9,355.0L66.9,356.9L66.1,363.5L55.7,374.4L47.5,389.3L46.7,394.7Z","rif":"M80.3,480.4L90.4,479.1L92.0,474.0L105.8,457.6L113.1,454.8L128.3,457.3L137.9,453.6L161.8,485.5L175.7,493.9L184.2,495.4L192.0,509.5L219.2,534.5L223.3,544.9L231.4,556.1L262.7,574.1L311.7,614.2L213.0,678.8L187.6,653.5L184.4,641.3L175.6,640.7L169.4,637.1L162.8,626.5L148.8,622.0L141.4,607.9L132.3,600.5L101.9,605.0L101.3,600.3L94.7,590.2L84.2,597.1L79.1,604.4L67.0,598.3L61.5,590.8L58.9,600.3L37.0,607.3L28.6,603.4L28.1,596.6L22.1,595.8L20.0,598.2L18.8,594.0L20.7,589.7L14.4,586.1L13.4,578.0L17.6,573.8L17.6,570.2L23.6,565.7L25.2,556.1L35.6,552.5L37.9,547.5L23.8,539.6L27.1,529.5L39.3,513.8L49.9,508.8L53.2,511.9L61.1,508.5L76.2,512.8L77.5,507.8L70.7,505.7L65.4,500.1L80.3,480.4ZM70.2,550.8L73.5,551.1L75.5,553.7L75.6,558.1L74.5,561.3L71.7,564.1L71.3,565.9L69.0,565.5L61.7,561.8L59.0,563.6L58.4,562.1L60.9,559.4L58.1,558.0L56.2,558.2L55.3,555.6L59.9,552.9L63.5,552.8L70.2,550.8Z","hasakeh":"M780.0,0.0L781.5,5.4L789.8,5.8L796.3,12.5L795.0,22.5L800.0,38.5L732.7,106.2L680.8,118.4L667.7,142.1L662.9,185.2L675.7,214.9L677.6,224.4L677.5,249.1L671.5,259.6L634.4,257.1L607.4,248.8L502.3,146.5L488.0,120.7L469.5,112.0L458.7,112.4L450.9,103.3L447.1,92.6L486.0,85.3L511.8,75.9L537.0,64.5L563.9,47.0L577.4,43.8L599.4,32.9L622.0,29.6L658.6,38.1L692.1,36.5L755.8,21.9L780.0,0.0Z","raqqa":"M416.3,97.4L447.1,92.6L450.9,103.3L458.7,112.4L468.9,111.9L480.5,116.6L488.0,120.7L490.7,126.1L471.1,213.9L469.8,224.5L475.1,227.6L423.1,304.0L356.0,286.0L310.0,284.5L277.1,249.9L280.0,227.8L295.4,199.5L283.9,186.1L281.2,173.4L292.2,158.0L324.8,151.3L345.1,137.9L351.1,128.3L354.2,112.3L353.7,100.6L344.8,104.4L342.6,99.3L343.1,97.0L350.7,95.1L350.1,85.1L360.9,92.4L397.8,91.3L416.3,97.4Z","aleppo":"M300.7,61.0L337.4,71.9L350.1,85.1L351.7,91.6L350.2,95.7L342.6,97.2L344.0,103.9L352.3,100.1L354.4,102.5L351.8,125.8L344.0,139.1L324.8,151.3L292.2,158.0L281.2,173.4L283.9,186.1L295.4,199.5L280.0,227.8L276.3,247.8L302.0,276.7L240.5,275.3L222.7,265.6L195.1,266.7L169.0,253.9L164.6,248.4L160.2,236.0L165.1,231.8L165.3,228.0L153.6,220.2L140.1,198.5L139.2,189.5L126.2,182.7L120.6,175.5L133.2,162.6L134.1,158.0L125.4,145.4L111.3,149.3L103.9,146.5L104.6,139.3L99.7,134.3L97.4,126.3L101.2,116.1L105.8,84.6L110.6,76.3L110.2,72.8L149.2,83.6L155.7,90.5L155.2,100.0L159.9,103.2L166.0,98.7L182.6,97.6L207.1,101.2L232.1,86.8L252.0,82.7L288.5,64.5L300.7,61.0Z","idlib":"M104.6,162.1L113.8,159.3L111.3,149.3L124.8,145.3L134.1,158.0L133.2,162.6L120.6,175.5L126.2,182.7L139.2,189.5L140.1,198.5L152.6,218.8L165.6,228.6L160.2,236.0L164.6,248.4L169.0,253.9L179.5,259.7L171.6,271.4L166.0,274.7L162.7,281.7L164.6,284.3L170.1,281.3L170.4,289.8L163.5,293.8L155.0,293.5L155.2,280.8L153.2,278.1L146.3,286.9L142.0,288.0L132.9,279.4L111.2,283.1L97.8,280.7L91.8,275.2L84.5,276.5L80.5,267.2L82.8,236.3L75.1,235.1L72.4,231.1L65.2,231.5L63.9,229.8L67.8,226.6L66.9,224.0L51.4,224.1L54.3,205.4L56.9,201.1L65.6,200.1L66.6,194.9L69.0,193.9L76.3,194.9L76.4,169.6L78.4,164.1L76.7,162.1L86.8,164.8L93.2,160.7L104.6,162.1Z","latakia":"M39.4,213.7L51.9,220.1L52.7,224.8L67.9,225.4L61.9,231.5L61.0,237.4L57.2,241.9L60.2,252.3L57.5,278.2L63.7,307.8L57.4,305.3L36.3,308.3L25.0,302.2L23.1,298.3L24.7,293.4L23.5,279.3L11.4,266.0L5.7,266.6L6.6,261.2L0.0,255.2L6.6,250.8L5.7,242.7L9.2,240.7L14.1,231.0L13.5,224.8L9.0,216.1L17.7,215.7L22.6,206.1L30.9,204.7L33.7,213.2L39.4,213.7Z","suwayda":"M213.0,678.8L131.8,733.5L116.2,733.0L111.8,729.6L95.4,727.6L96.7,709.7L92.8,703.8L94.2,699.2L88.3,695.4L81.6,695.4L81.4,688.1L87.4,682.2L76.0,676.2L77.0,658.4L73.8,649.0L74.3,641.6L84.6,633.4L98.6,633.1L97.4,625.5L92.3,625.1L90.1,616.3L90.3,609.8L93.9,606.1L132.3,600.5L141.4,607.9L148.8,622.0L162.8,626.5L169.4,637.1L175.6,640.7L184.4,641.3L187.6,653.5L213.0,678.8Z","daraa":"M26.5,678.7L5.6,670.3L26.3,646.2L25.3,639.5L31.7,640.6L26.9,629.8L30.9,614.9L27.6,610.5L28.6,603.4L36.3,607.4L50.9,603.6L58.9,600.3L61.5,590.8L67.0,598.3L79.1,604.4L84.2,597.1L95.1,590.6L101.3,600.3L101.9,605.0L91.2,608.4L90.1,616.3L92.3,625.1L97.3,625.3L98.8,632.8L83.7,633.8L74.5,641.2L73.7,648.2L77.0,658.4L76.0,676.2L87.4,682.2L81.4,688.1L81.4,695.1L88.3,695.4L94.2,699.2L92.8,703.8L96.7,709.7L95.4,727.6L78.1,723.3L54.6,702.6L41.2,704.1L34.0,690.8L33.7,683.9L27.9,683.6L26.5,678.7Z","deir":"M671.5,259.6L665.8,268.1L657.4,313.8L659.0,370.8L633.0,424.2L626.7,430.4L597.2,438.4L535.0,476.4L447.4,349.8L447.0,336.2L439.0,318.6L423.1,304.0L475.1,227.6L469.8,224.5L471.1,213.9L490.7,126.1L502.3,146.5L607.4,248.8L634.4,257.1L671.5,259.6Z","hama":"M179.5,259.7L196.0,266.9L222.7,265.6L235.1,273.7L250.7,276.8L302.0,276.7L310.0,284.5L309.2,305.8L302.8,317.9L302.5,327.1L280.6,339.5L276.3,352.1L272.4,355.4L255.9,338.7L251.9,327.7L242.5,323.1L222.6,328.0L214.9,332.9L213.3,345.8L208.3,342.4L195.1,342.7L193.2,345.6L188.6,345.7L184.1,353.7L176.1,348.6L170.9,353.0L166.3,351.1L150.2,360.9L143.5,346.6L139.5,343.8L100.6,354.9L95.2,351.3L95.8,347.8L92.8,347.4L87.4,353.9L84.7,361.9L77.5,359.5L74.2,362.5L64.5,345.4L50.6,344.1L49.7,340.2L61.3,336.8L65.1,330.1L63.4,302.1L57.5,278.2L60.2,252.3L57.3,241.3L63.9,229.8L82.8,236.3L80.5,267.2L84.5,276.5L91.8,275.2L97.8,280.7L117.3,283.4L132.9,279.4L142.0,288.0L146.3,286.9L153.2,278.1L155.2,280.8L154.6,293.2L163.5,293.8L170.6,289.4L169.8,281.0L162.8,283.4L165.4,275.7L171.6,271.4L179.5,259.7Z","damascus":"M70.2,550.8L73.5,551.1L75.5,553.7L75.6,558.1L74.5,561.3L71.7,564.1L71.3,565.9L69.0,565.5L61.7,561.8L59.0,563.6L58.4,562.1L60.9,559.4L58.1,558.0L56.2,558.2L55.3,555.6L59.9,552.9L63.5,552.8L70.2,550.8Z"},"cent":{"quneitra":[21.6,620.2],"homs":[308.9,449.8],"tartus":[42.3,348.9],"rif":[134.4,566.1],"hasakeh":[583.3,129.0],"raqqa":[383.7,196.0],"aleppo":[205.5,168.7],"idlib":[102.7,219.4],"latakia":[31.0,256.8],"suwayda":[138.4,666.0],"daraa":[45.7,658.9],"deir":[545.1,295.4],"hama":[186.2,298.1],"damascus":[67.6,558.8]}};
+
+</script>
+<script>
+// Sky Joud distribution desk: the screen. Needs DistEngine (dist-engine.js) and MAP (mapdata.js) loaded first.
+(function () {
+  'use strict';
+  var E = window.DistEngine;
+  var KEY = 'skyjoud-dist-v1', LKEY = 'skyjoud-dist-lang';
+  var D, lang = 'ar', tab = 'dispatch', isSample = true, scen = {}, R = {}, busy = false;
+
+  var T = {
+    en: {
+      title: 'Sky Joud Distribution Desk', subtitle: 'Which trucks go where with what, who gets product when it is short, and whom you sell on credit',
+      dispatch: 'The dispatch', inputs: 'Inputs', whatif: 'What if', data: 'Data', week: 'Week', langBtn: 'عربي',
+      sampleBanner: 'These are example figures: a Damascus depot serving eight regions. Replace them with your real numbers under Inputs.',
+      computing: 'Working out the rest…', notProven: 'Best plan found in the time allowed; a plan up to {gap} better may exist.',
+      profit: 'Week contribution', profitHint: 'Sales minus cost of goods and freight', trips: 'Trips', km: 'km', freight: 'freight',
+      promises: 'Promises kept', filled: 'of all demand filled', bottleneck: 'Real bottleneck', worth: 'One more {unit} is worth {v}', nothingBinds: 'Nothing binds: the market is the limit',
+      mapTitle: 'Where the week goes', cases: 'cases', trip1: 'trip', tripsN: 'trips', depot: 'Depot', legendFill: 'Share of demand delivered', noService: 'Not served',
+      boardTitle: 'Dispatch board', region: 'Region', load: 'Load', fill: 'Demand filled', revenue: 'Sales', margin: 'After freight', cashIn: 'Cash on delivery', credit: 'On credit',
+      cutsTitle: 'Who goes without', cutsHint: 'Demand the plan does not serve, product by product. A red figure is a promise broken; the rest is demand you could not or should not meet this week.',
+      avail: 'available', demanded: 'demanded', shipped: 'shipped', noCuts: 'Everyone gets what they asked for.', committed: 'committed',
+      fleetTitle: 'The fleet this week', hours: 'h', loadFactor: 'load factor',
+      bnTitle: 'What is holding you back', bnHint: 'Each resource was given 10% more and the week re-planned (trips allowed in fractions, for speed). If profit did not move, that resource is not the problem.',
+      notLimiting: 'Not limiting this week', perUnit: 'per {unit}', stockOf: '{p} stock', hoursOf: '{v} hours', creditTo: 'Credit to {r}', cash: 'Cash in hand', demand: 'Market demand', hour: 'hour', case1: 'case',
+      deptTitle: 'If one department ran the week', deptHint: 'Same fleet, same stock, same limits. Each row follows one instinct; every row is judged by the same economics, including the cost of a broken promise (half the price of each committed case not delivered).',
+      balanced: 'Balanced plan (this tool)', salesRow: 'Sales: say yes to every order', fleetRow: 'Fleet: fewest kilometres, promises only', financeRow: 'Finance: cash on delivery only, no credit',
+      broken: 'Broken promises', net: 'Profit after promises', vs: 'vs balanced',
+      ordersSec: 'Orders by region', price: 'Price / case', demandCol: 'Demand', min: 'Committed',
+      routesSec: 'Regions and roads', roundTrip: 'Round trip (h)', kmCol: 'km', fees: 'Road fees / trip', cashShare: 'Paid on delivery (%)', creditLimit: 'Credit allowed this week', govs: 'Map areas (ids)', addRoute: '+ Region',
+      fleetSec: 'Fleet', count: 'Trucks', capKg: 'Capacity (kg)', hoursEach: 'Hours / truck / week', fuelLkm: 'Fuel L / km', wearKm: 'Wear / km', coldQ: 'Refrigerated?', addTruck: '+ Truck type',
+      depotSec: 'Depot stock', availCol: 'Cases available', cost: 'Cost / case', kg: 'kg / case', addProduct: '+ Product',
+      finSec: 'Finance and operations', cashAvail: 'Cash in hand for fuel, fees and drivers', fuelPrice: 'Fuel price / litre', driverHour: 'Driver cost / hour', loadingHours: 'Loading time / trip (h)', currency: 'Currency',
+      remove: 'Remove', nameEn: 'Name (English)', nameAr: 'Name (Arabic)', newRoute: 'New region', newTruck: 'New truck type', newProduct: 'New product',
+      wiHint: 'Tick what might happen. The week is re-planned with it, and you see what moves.',
+      fuel30: 'Fuel costs 30% more', fuel30D: 'Every kilometre costs more. Long routes feel it first.',
+      detour: 'Northern road detour', detourD: 'Aleppo and Hama take 60% longer and 40% more kilometres.',
+      reeferdown: 'One refrigerated truck down', reeferdownD: 'Cheese can only ride cold, so cold hours become scarce.',
+      cheeseshort: 'Plant short on cheese', cheeseshortD: 'Only 60% of the cold cases arrive from the plant.',
+      creditfreeze: 'Biggest credit region frozen', creditfreezeD: 'No new credit to the region with the largest credit line. Cash on delivery only.',
+      bigorder: 'Big order from the far regions', bigorderD: 'Demand doubles on every route of 9 hours or more, half of it firm.',
+      today: 'Today', withScen: 'With what you ticked', change: 'Change', noScen: 'Tick a scenario to see the difference.',
+      dataTitle: 'Your data', copy: 'Copy', copied: 'Copied', loadBtn: 'Load', importHint: 'Paste a saved copy here and press Load.', reset: 'Back to example figures',
+      badJson: 'That is not a saved copy from this tool.', saved: 'Everything is saved on this device as you type. Copy the text below to move it to another device or to keep a dated copy.',
+      howTitle: 'How it decides',
+      how1: 'Each region’s orders, each truck type’s hours and capacity, the depot’s stock, every credit line and the cash in hand become one set of rules. Cheese may only ride a refrigerated truck.',
+      how2: 'An optimizer finds the week’s dispatch with the highest contribution after freight that breaks none of them. Trips are whole numbers, so a half-empty truck to a far region is a real cost it has to justify.',
+      how3: 'Then it asks what each limit costs you, and what Sales, Fleet or Finance instincts alone would have cost the company.',
+      how4: 'It does not know what it was not told. A wrong number in, a confident wrong plan out. Keep the numbers honest.',
+      unsolved: 'The plan could not be solved with these numbers. Check for an empty or negative field.'
+    },
+    ar: {
+      title: 'مكتب التوزيع – سكاي جود', subtitle: 'أي شاحنة تذهب إلى أين وبماذا، من يحصل على البضاعة حين تنقص، ولمن تبيع بالدين',
+      dispatch: 'التوزيع', inputs: 'المدخلات', whatif: 'ماذا لو', data: 'البيانات', week: 'الأسبوع', langBtn: 'English',
+      sampleBanner: 'هذه أرقام تجريبية: مستودع في دمشق يخدم ثماني مناطق. استبدلها بأرقامك الحقيقية في تبويب المدخلات.',
+      computing: 'جارٍ حساب الباقي…', notProven: 'أفضل خطة وُجدت في الوقت المتاح؛ قد توجد خطة أفضل بما يصل إلى {gap}.',
+      profit: 'ربح الأسبوع (المساهمة)', profitHint: 'المبيعات ناقص كلفة البضاعة والنقل', trips: 'رحلات', km: 'كم', freight: 'نقل',
+      promises: 'الوعود المنفَّذة', filled: 'من كامل الطلب مُغطّى', bottleneck: 'العائق الحقيقي', worth: 'كل {unit} إضافية تساوي {v}', nothingBinds: 'لا شيء يعيقك: السوق هو الحد',
+      mapTitle: 'إلى أين يذهب الأسبوع', cases: 'كرتونة', trip1: 'رحلة', tripsN: 'رحلات', depot: 'المستودع', legendFill: 'نسبة الطلب المُسلَّم', noService: 'غير مخدوم',
+      boardTitle: 'لوحة التوزيع', region: 'المنطقة', load: 'الحمولة', fill: 'تغطية الطلب', revenue: 'المبيعات', margin: 'بعد النقل', cashIn: 'نقداً عند التسليم', credit: 'بالدين',
+      cutsTitle: 'من يبقى بلا بضاعة', cutsHint: 'طلب لا تخدمه الخطة، منتجاً منتجاً. الرقم الأحمر وعدٌ مكسور؛ الباقي طلب لا تستطيع أو لا ينبغي أن تلبيه هذا الأسبوع.',
+      avail: 'متاح', demanded: 'مطلوب', shipped: 'مُرسَل', noCuts: 'الجميع يحصل على ما طلب.', committed: 'ملتزَم به',
+      fleetTitle: 'الأسطول هذا الأسبوع', hours: 'س', loadFactor: 'نسبة الحمولة',
+      bnTitle: 'ما الذي يعيقك', bnHint: 'أعطينا كل مورد 10% زيادة وأعدنا تخطيط الأسبوع (بسماح رحلات جزئية، للسرعة). إذا لم يتحرك الربح فهذا المورد ليس المشكلة.',
+      notLimiting: 'لا يعيقك هذا الأسبوع', perUnit: 'لكل {unit}', stockOf: 'مخزون {p}', hoursOf: 'ساعات {v}', creditTo: 'الدين لمنطقة {r}', cash: 'النقد المتاح', demand: 'طلب السوق', hour: 'ساعة', case1: 'كرتونة',
+      deptTitle: 'لو أدار قسم واحد الأسبوع', deptHint: 'نفس الأسطول ونفس المخزون ونفس الحدود. كل سطر يتبع غريزة واحدة، وكل الأسطر تُحكم بنفس الحساب، بما فيه ثمن الوعد المكسور (نصف سعر كل كرتونة ملتزَم بها ولم تُسلَّم).',
+      balanced: 'الخطة المتوازنة (هذه الأداة)', salesRow: 'المبيعات: نعم لكل طلب', fleetRow: 'الأسطول: أقل كيلومترات، الوعود فقط', financeRow: 'المالية: نقداً عند التسليم فقط، بلا دين',
+      broken: 'وعود مكسورة', net: 'الربح بعد الوعود', vs: 'مقابل المتوازنة',
+      ordersSec: 'الطلبات حسب المنطقة', price: 'السعر / كرتونة', demandCol: 'الطلب', min: 'ملتزَم به',
+      routesSec: 'المناطق والطرق', roundTrip: 'ذهاب وإياب (س)', kmCol: 'كم', fees: 'رسوم الطريق / رحلة', cashShare: 'يُدفع عند التسليم (%)', creditLimit: 'الدين المسموح هذا الأسبوع', govs: 'مناطق الخريطة (معرّفات)', addRoute: '+ منطقة',
+      fleetSec: 'الأسطول', count: 'عدد الشاحنات', capKg: 'الحمولة (كغ)', hoursEach: 'ساعات / شاحنة / أسبوع', fuelLkm: 'وقود ل / كم', wearKm: 'استهلاك / كم', coldQ: 'مبرّدة؟', addTruck: '+ نوع شاحنة',
+      depotSec: 'مخزون المستودع', availCol: 'الكراتين المتاحة', cost: 'الكلفة / كرتونة', kg: 'كغ / كرتونة', addProduct: '+ منتج',
+      finSec: 'المالية والتشغيل', cashAvail: 'النقد المتاح للوقود والرسوم والسائقين', fuelPrice: 'سعر ليتر الوقود', driverHour: 'كلفة السائق / ساعة', loadingHours: 'وقت التحميل / رحلة (س)', currency: 'العملة',
+      remove: 'حذف', nameEn: 'الاسم (إنكليزي)', nameAr: 'الاسم (عربي)', newRoute: 'منطقة جديدة', newTruck: 'نوع شاحنة جديد', newProduct: 'منتج جديد',
+      wiHint: 'اختر ما قد يحدث. يُعاد تخطيط الأسبوع معه وترى ما الذي تحرّك.',
+      fuel30: 'الوقود يغلو 30%', fuel30D: 'كل كيلومتر يكلف أكثر. الطرق البعيدة تشعر به أولاً.',
+      detour: 'تحويلة على الطريق الشمالي', detourD: 'حلب وحماة تأخذان وقتاً أطول بـ60% وكيلومترات أكثر بـ40%.',
+      reeferdown: 'شاحنة مبرّدة معطّلة', reeferdownD: 'الجبنة لا تركب إلا مبرّدة، فتصبح ساعات التبريد نادرة.',
+      cheeseshort: 'المعمل ينقصه جبنة', cheeseshortD: 'يصل 60% فقط من الكراتين المبرّدة من المعمل.',
+      creditfreeze: 'تجميد أكبر منطقة دين', creditfreezeD: 'لا دين جديد للمنطقة ذات أكبر سقف دين. نقداً عند التسليم فقط.',
+      bigorder: 'طلبية كبيرة من المناطق البعيدة', bigorderD: 'الطلب يتضاعف على كل طريق 9 ساعات فأكثر، ونصفه ثابت.',
+      today: 'الآن', withScen: 'مع ما اخترته', change: 'التغيير', noScen: 'اختر سيناريو لترى الفرق.',
+      dataTitle: 'بياناتك', copy: 'نسخ', copied: 'نُسخ', loadBtn: 'تحميل', importHint: 'الصق نسخة محفوظة هنا واضغط تحميل.', reset: 'العودة إلى الأرقام التجريبية',
+      badJson: 'هذه ليست نسخة محفوظة من هذه الأداة.', saved: 'كل شيء يُحفظ على هذا الجهاز أثناء الكتابة. انسخ النص أدناه لنقله إلى جهاز آخر أو للاحتفاظ بنسخة مؤرَّخة.',
+      howTitle: 'كيف تقرر',
+      how1: 'طلبات كل منطقة، وساعات وحمولة كل نوع شاحنة، ومخزون المستودع، وكل سقف دين، والنقد المتاح تصبح مجموعة قواعد واحدة. الجبنة لا تركب إلا شاحنة مبرّدة.',
+      how2: 'مُحسِّن رياضي يجد توزيع الأسبوع ذا أعلى ربح بعد النقل دون أن يخالف أي قاعدة. الرحلات أعداد صحيحة، فالشاحنة نصف الفارغة إلى منطقة بعيدة كلفة حقيقية عليه أن يبرّرها.',
+      how3: 'ثم تسأل: ما الذي يكلفك كل حد؟ وماذا كانت ستكلف الشركة غريزة المبيعات أو الأسطول أو المالية وحدها؟',
+      how4: 'الأداة لا تعرف ما لم يُقال لها. رقم خاطئ يدخل، خطة خاطئة وواثقة تخرج. أبقِ الأرقام صادقة.',
+      unsolved: 'تعذّر حلّ الخطة بهذه الأرقام. تحقق من حقل فارغ أو سالب.'
+    }
+  };
+  function t(k, vars) { var s = T[lang][k] !== undefined ? T[lang][k] : (T.en[k] !== undefined ? T.en[k] : k); if (vars) for (var v in vars) s = s.split('{' + v + '}').join(vars[v]); return s; }
+  function nm(o) { return o ? (o[lang] || o.en || o.ar || '') : ''; }
+  function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function fmt(n, dec) { if (!isFinite(n)) return '–'; return Number(n).toLocaleString('en-US', { maximumFractionDigits: dec || 0, minimumFractionDigits: dec || 0 }); }
+  function money(n, dec) { return fmt(n, dec) + ' ' + esc(D.currency || ''); }
+  function pct(x) { return fmt(x * 100) + '%'; }
+  function signed(n, dec) { var s = fmt(Math.abs(n), dec); return n > 1e-6 ? '+' + s : n < -1e-6 ? '−' + s : s; }
+  function bar(v, max, cls) { var w = max > 0 ? Math.min(100, Math.max(0, v / max * 100)) : 0; return '<div class="bar ' + (cls || '') + '"><span style="width:' + w.toFixed(1) + '%"></span></div>'; }
+  function tone(ratio) { return ratio > 0.98 ? 'bad' : ratio > 0.85 ? 'warn' : 'good'; }
+  function fillTone(f) { return f > 0.9 ? 'good' : f > 0.5 ? 'warn' : 'bad'; }
+  function byId(arr, id) { for (var i = 0; i < arr.length; i++) if (arr[i].id === id) return arr[i]; return null; }
+
+  // ------------------------------------------------------------------ state
+  function load() {
+    try { var s = localStorage.getItem(KEY); if (s) { var o = JSON.parse(s); if (o && o.data && o.data.routes) { D = o.data; isSample = !!o.sample; } } } catch (e) { }
+    try { lang = localStorage.getItem(LKEY) || lang; } catch (e) { }
+    if (!D) { D = E.sampleData(); isSample = true; }
+  }
+  function save() { try { localStorage.setItem(KEY, JSON.stringify({ data: D, sample: isSample })); localStorage.setItem(LKEY, lang); } catch (e) { } }
+  function activeScen() { return Object.keys(scen).filter(function (k) { return scen[k]; }); }
+  var gen = 0;
+  function compute() {
+    var my = ++gen;
+    R = { base: E.solve(D, 'balanced') };
+    busy = true;
+    render(true);
+    setTimeout(function () {
+      if (my !== gen) return;
+      if (R.base.status === 'optimal') {
+        R.bn = E.bottlenecks(D);
+        R.dp = E.departmentPlans(D);
+        var keys = activeScen();
+        if (keys.length) { var d2 = E.applyScenarios(D, keys); R.scen = E.solve(d2, 'balanced'); R.scenBn = R.scen.status === 'optimal' ? E.bottlenecks(d2) : null; }
+      }
+      busy = false;
+      render(true);
+    }, 30);
+  }
+  var timer = null;
+  function changed(structural) {
+    isSample = false; save();
+    clearTimeout(timer);
+    timer = setTimeout(function () { compute(); }, structural ? 0 : 350);
+    if (structural) render('now');
+  }
+
+  // ------------------------------------------------------------------ names for resources
+  function resName(b) {
+    if (b.kind === 'truck') return t('hoursOf', { v: nm(D.trucks[b.key].name) });
+    if (b.kind === 'product') { var p = byId(D.products, b.key); return t('stockOf', { p: nm(p && p.name) }); }
+    if (b.kind === 'credit') { var r = byId(D.routes, b.key); return t('creditTo', { r: nm(r && r.name) }); }
+    return t(b.key);
+  }
+  function unitName(u) { return u === 'h' ? t('hour') : u === 'case' ? t('case1') : esc(u); }
+  function tripsText(o) {
+    var parts = [];
+    for (var v in o.trips) if (o.trips[v] > 0.5) parts.push(fmt(o.trips[v]) + ' ' + nm(D.trucks[v].name));
+    return parts.join(' · ') || '–';
+  }
+
+  // ------------------------------------------------------------------ map
+  function mapSvg(b) {
+    if (typeof MAP === 'undefined') return '';
+    var routeOf = {};
+    D.routes.forEach(function (r) { (r.govs || []).forEach(function (g) { routeOf[g] = r.id; }); });
+    var h = '<svg viewBox="0 0 ' + MAP.W + ' ' + MAP.H + '" preserveAspectRatio="xMidYMid meet" role="img" aria-label="' + esc(t('mapTitle')) + '">';
+    var ids = Object.keys(MAP.paths).filter(function (g) { return g !== 'damascus'; }).concat(['damascus']);
+    ids.forEach(function (g) {
+      var rid = routeOf[g], o = rid ? byId(b.routes, rid) : null, r = rid ? byId(D.routes, rid) : null;
+      var fill = 'var(--line)', op = 1, title = g;
+      if (o) { var tn = fillTone(o.fill); fill = 'var(--' + tn + ')'; op = o.casesTotal > 0.5 ? 0.25 + 0.65 * Math.min(1, o.fill) : 0.12; title = nm(r.name) + ': ' + fmt(o.casesTotal) + ' ' + t('cases') + ', ' + pct(o.fill); }
+      h += '<path d="' + MAP.paths[g] + '" fill="' + fill + '" fill-opacity="' + op.toFixed(2) + '"><title>' + esc(title) + '</title></path>';
+    });
+    D.routes.forEach(function (r) {
+      var gs = (r.govs || []).filter(function (g) { return MAP.cent[g]; });
+      if (!gs.length) return;
+      var x = 0, y = 0; gs.forEach(function (g) { x += MAP.cent[g][0]; y += MAP.cent[g][1]; }); x /= gs.length; y /= gs.length;
+      if (r.id === 'dam' || (gs.length === 1 && gs[0] === 'damascus')) { x -= 40; y += 28; }
+      var o = byId(b.routes, r.id);
+      h += '<text x="' + x.toFixed(0) + '" y="' + y.toFixed(0) + '">' + (o && o.casesTotal > 0.5 ? fmt(o.casesTotal) : '–') + '</text>';
+      h += '<text class="sub" x="' + x.toFixed(0) + '" y="' + (y + 16).toFixed(0) + '">' + (o && o.tripsTotal > 0.5 ? fmt(o.tripsTotal) + ' ' + (o.tripsTotal > 1.5 ? t('tripsN') : t('trip1')) : esc(t('noService'))) + '</text>';
+    });
+    if (MAP.cent.damascus) h += '<circle cx="' + MAP.cent.damascus[0] + '" cy="' + MAP.cent.damascus[1] + '" r="6" fill="var(--fg)" stroke="var(--card)" stroke-width="2"><title>' + esc(t('depot')) + '</title></circle>';
+    h += '</svg>';
+    h += '<div class="legend"><span>' + esc(t('legendFill')) + ':</span><span><i style="background:var(--good)"></i>&gt; 90%</span><span><i style="background:var(--warn)"></i>50–90%</span><span><i style="background:var(--bad)"></i>&lt; 50%</span><span><i style="background:var(--line)"></i>' + esc(t('noService')) + '</span><span>● ' + esc(t('depot')) + '</span></div>';
+    return h;
+  }
+
+  // ------------------------------------------------------------------ views
+  function tile(label, value, sub, barHtml) { return '<div class="tile"><div class="label">' + esc(label) + '</div><div class="value">' + value + '</div>' + (barHtml || '') + '<div class="sub">' + sub + '</div></div>'; }
+  function viewDispatch() {
+    var b = R.base, h = '';
+    if (isSample) h += '<div class="banner">' + esc(t('sampleBanner')) + '</div>';
+    if (!b || b.status !== 'optimal') return h + '<div class="banner bad">' + esc(t('unsolved')) + '</div>';
+    var top = R.bn && R.bn.length && R.bn[0].tight ? R.bn[0] : null;
+    h += '<section class="tiles">';
+    h += tile(t('profit'), money(b.profit), t('profitHint'));
+    h += tile(t('trips'), fmt(b.trips), fmt(b.km) + ' ' + t('km') + ' · ' + money(b.freight) + ' ' + t('freight'));
+    h += tile(t('promises'), pct(b.service), pct(b.fill) + ' ' + t('filled'), bar(b.service, 1, b.service > 0.999 ? 'good' : b.service > 0.9 ? 'warn' : 'bad'));
+    h += tile(t('bottleneck'), busy ? '<span class="muted">…</span>' : (top ? esc(resName(top)) : esc(t('nothingBinds'))), busy ? esc(t('computing')) : (top ? esc(t('worth', { unit: unitName(top.unit), v: money(top.value, top.value < 10 ? 2 : 0) })) : ''));
+    h += '</section>';
+    if (!b.proven && b.bound > b.objective + 1) h += '<p class="note">' + esc(t('notProven', { gap: money(b.bound - b.objective) })) + '</p>';
+
+    h += '<section><h2>' + esc(t('mapTitle')) + '</h2><div class="map">' + mapSvg(b) + '</div></section>';
+
+    // Dispatch board
+    h += '<section><h2>' + esc(t('boardTitle')) + '</h2><div class="scroll"><table class="plan"><thead><tr><th>' + esc(t('region')) + '</th><th>' + esc(t('trips')) + '</th><th class="num">' + esc(t('cases')) + '</th><th>' + esc(t('load')) + '</th><th>' + esc(t('fill')) + '</th><th class="num">' + esc(t('revenue')) + '</th><th class="num">' + esc(t('freight')) + '</th><th class="num">' + esc(t('margin')) + '</th><th class="num">' + esc(t('cashIn')) + '</th><th class="num">' + esc(t('credit')) + '</th></tr></thead><tbody>';
+    b.routes.forEach(function (o) {
+      var r = byId(D.routes, o.id);
+      var casesList = D.products.filter(function (p) { return o.cases[p.id] > 0.5; }).map(function (p) { return fmt(o.cases[p.id]) + ' ' + nm(p.name).split(' (')[0]; }).join(' · ');
+      h += '<tr' + (o.tripsTotal < 0.5 ? ' class="muted"' : '') + '><td><b>' + esc(nm(r.name)) + '</b><div class="muted small">' + fmt(r.hours) + ' ' + t('hours') + ' · ' + fmt(r.km) + ' ' + t('km') + '</div></td>' +
+        '<td>' + esc(tripsText(o)) + '</td><td class="num strong">' + fmt(o.casesTotal) + '<div class="muted small" style="white-space:normal;min-width:10rem">' + esc(casesList) + '</div></td>' +
+        '<td class="w">' + bar(o.loadFactor, 1, o.loadFactor > 0.6 ? 'good' : 'warn') + '<span class="small">' + (o.tripsTotal > 0.5 ? pct(o.loadFactor) + ' · ' + fmt(o.kg) + ' kg' : '') + '</span></td>' +
+        '<td class="w">' + bar(o.fill, 1, fillTone(o.fill)) + '<span class="small">' + pct(o.fill) + (o.short > 0.5 ? ' <b class="bad-t">−' + fmt(o.short) + ' ' + esc(t('committed')) + '</b>' : '') + '</span></td>' +
+        '<td class="num">' + money(o.revenue) + '</td><td class="num">' + money(o.freight) + '</td><td class="num strong">' + money(o.margin) + '</td><td class="num">' + money(o.cashIn) + '</td><td class="num">' + money(o.credit) + '</td></tr>';
+    });
+    h += '</tbody></table></div></section>';
+
+    // Who goes without
+    var cutsP = b.products.filter(function (p) { return p.cuts.length; });
+    h += '<section><h2>' + esc(t('cutsTitle')) + '</h2><p class="muted">' + esc(t('cutsHint')) + '</p>';
+    if (!cutsP.length) h += '<p>' + esc(t('noCuts')) + '</p>';
+    h += '<div class="cuts">';
+    cutsP.forEach(function (pp) {
+      var p = byId(D.products, pp.id);
+      h += '<div class="cut"><b>' + esc(nm(p.name)) + '</b><div class="small muted">' + fmt(pp.avail) + ' ' + t('avail') + ' · ' + fmt(pp.demand) + ' ' + t('demanded') + ' · ' + fmt(pp.shipped) + ' ' + t('shipped') + '</div>' + bar(pp.shipped, pp.demand, fillTone(pp.demand > 0 ? pp.shipped / pp.demand : 1)) + '<ul>';
+      pp.cuts.forEach(function (c) { var r = byId(D.routes, c.route); h += '<li>' + esc(nm(r.name)) + ': −' + fmt(c.cut) + (c.committed > 0.5 ? ' <b class="bad-t">(' + fmt(c.committed) + ' ' + esc(t('committed')) + ')</b>' : '') + '</li>'; });
+      h += '</ul></div>';
+    });
+    h += '</div></section>';
+
+    // Fleet
+    h += '<section><h2>' + esc(t('fleetTitle')) + '</h2><div class="ops">';
+    for (var v in b.trucks) {
+      var tk = b.trucks[v], lf = tk.kgCap > 0 ? tk.kg / tk.kgCap : 0;
+      h += '<div class="opsrow"><div class="opsname">' + esc(nm(D.trucks[v].name)) + ' <span class="muted small">× ' + fmt(D.trucks[v].count) + '</span></div>' + bar(tk.hours, tk.cap, tone(tk.hours / Math.max(1, tk.cap))) + '<div class="opstext small">' + fmt(tk.hours) + ' / ' + fmt(tk.cap) + ' ' + t('hours') + ' · ' + fmt(tk.trips) + ' ' + t('tripsN') + (tk.trips > 0.5 ? ' · ' + pct(lf) + ' ' + t('loadFactor') : '') + '</div></div>';
+    }
+    h += '</div></section>';
+
+    // Bottlenecks
+    h += '<section><h2>' + esc(t('bnTitle')) + '</h2><p class="muted">' + esc(t('bnHint')) + '</p>';
+    if (busy || !R.bn) h += '<p class="muted">' + esc(t('computing')) + '</p>';
+    else {
+      var tight = R.bn.filter(function (x) { return x.tight; }), loose = R.bn.filter(function (x) { return !x.tight; }), maxGain = tight.length ? tight[0].gain : 1;
+      h += '<div class="bn">';
+      tight.forEach(function (x, i) { h += '<div class="bnrow' + (i === 0 ? ' first' : '') + '"><div class="bnname">' + esc(resName(x)) + '</div>' + bar(x.gain, maxGain, i === 0 ? 'bad' : 'warn') + '<div class="bnval">' + money(x.value, x.value < 10 ? 2 : 0) + ' <span class="muted small">' + esc(t('perUnit', { unit: unitName(x.unit) })) + '</span></div></div>'; });
+      if (!tight.length) h += '<p>' + esc(t('nothingBinds')) + '</p>';
+      if (loose.length) h += '<p class="muted small">' + esc(t('notLimiting')) + ': ' + loose.map(function (x) { return esc(resName(x)); }).join(' · ') + '</p>';
+      h += '</div>';
+    }
+    h += '</section>';
+
+    // Departments
+    h += '<section><h2>' + esc(t('deptTitle')) + '</h2><p class="muted">' + esc(t('deptHint')) + '</p>';
+    if (busy || !R.dp) h += '<p class="muted">' + esc(t('computing')) + '</p>';
+    else {
+      var rows = [['balanced', t('balanced')], ['sales', t('salesRow')], ['fleet', t('fleetRow')], ['finance', t('financeRow')]], base = R.dp.balanced;
+      h += '<div class="scroll"><table class="cmp"><thead><tr><th></th><th class="num">' + esc(t('profit')) + '</th><th class="num">' + esc(t('broken')) + '</th><th class="num">' + esc(t('net')) + '</th><th class="num">' + esc(t('vs')) + '</th><th class="num">' + esc(t('revenue')) + '</th><th class="num">' + esc(t('km')) + '</th><th class="num">' + esc(t('trips')) + '</th><th class="num">' + esc(t('cashIn')) + '</th><th class="num">' + esc(t('credit')) + '</th><th class="num">' + esc(t('promises')) + '</th></tr></thead><tbody>';
+      rows.forEach(function (rw) {
+        var p = R.dp[rw[0]]; if (!p || p.status !== 'optimal') return;
+        var diff = p.score - base.score;
+        h += '<tr class="' + (rw[0] === 'balanced' ? 'hl' : '') + '"><td>' + esc(rw[1]) + '</td><td class="num">' + money(p.profit) + '</td><td class="num">' + (p.penalty > 0.5 ? '−' + money(p.penalty) : '–') + '</td><td class="num strong">' + money(p.score) + '</td><td class="num ' + (diff < -0.5 ? 'bad-t' : diff > 0.5 ? 'good-t' : '') + '">' + (rw[0] === 'balanced' ? '' : signed(diff) + ' ' + esc(D.currency)) + '</td><td class="num">' + money(p.revenue) + '</td><td class="num">' + fmt(p.km) + '</td><td class="num">' + fmt(p.trips) + '</td><td class="num">' + money(p.cashIn) + '</td><td class="num">' + money(p.credit) + '</td><td class="num">' + pct(p.service) + '</td></tr>';
+      });
+      h += '</tbody></table></div>';
+    }
+    h += '</section>';
+    return h;
+  }
+
+  function inp(path, val, opts) {
+    opts = opts || {};
+    var id = 'f_' + path.replace(/[^a-zA-Z0-9]/g, '_');
+    if (opts.type === 'checkbox') return '<input id="' + id + '" type="checkbox" data-path="' + esc(path) + '" data-kind="bool"' + (val ? ' checked' : '') + '>';
+    if (opts.type === 'text') return '<input id="' + id + '" type="text" data-path="' + esc(path) + '" data-kind="text" value="' + esc(val) + '"' + (opts.wide ? ' style="width:14rem"' : '') + '>';
+    if (opts.type === 'pct') return '<input id="' + id + '" type="number" inputmode="decimal" step="1" min="0" max="100" data-path="' + esc(path) + '" data-kind="pct" value="' + esc(Math.round(val * 100)) + '">';
+    if (opts.type === 'list') return '<input id="' + id + '" type="text" data-path="' + esc(path) + '" data-kind="list" value="' + esc((val || []).join(', ')) + '" style="width:12rem">';
+    return '<input id="' + id + '" type="number" inputmode="decimal" step="' + (opts.step || 'any') + '" min="0" data-path="' + esc(path) + '" data-kind="num" value="' + esc(val) + '">';
+  }
+  function field(label, html) { return '<label class="field"><span>' + esc(label) + '</span>' + html + '</label>'; }
+
+  function viewInputs() {
+    var h = '', V = Object.keys(D.trucks);
+    // Orders by region
+    h += '<details open><summary>' + esc(t('ordersSec')) + '</summary>';
+    D.routes.forEach(function (r, j) {
+      h += '<h3>' + esc(nm(r.name)) + '</h3><div class="scroll"><table class="edit"><thead><tr><th>' + esc(t('region')) + '</th><th>' + esc(t('price')) + '</th><th>' + esc(t('demandCol')) + '</th><th>' + esc(t('min')) + '</th></tr></thead><tbody>';
+      D.products.forEach(function (p) {
+        if (!r.d[p.id]) r.d[p.id] = { price: p.cost * 1.3, demand: 0, min: 0 };
+        var b = 'routes.' + j + '.d.' + p.id + '.';
+        h += '<tr><td>' + esc(nm(p.name)) + '</td><td>' + inp(b + 'price', r.d[p.id].price, { step: '0.1' }) + '</td><td>' + inp(b + 'demand', r.d[p.id].demand) + '</td><td>' + inp(b + 'min', r.d[p.id].min) + '</td></tr>';
+      });
+      h += '</tbody></table></div>';
+    });
+    h += '</details>';
+    // Routes
+    h += '<details><summary>' + esc(t('routesSec')) + '</summary><div class="scroll"><table class="edit"><thead><tr><th>' + esc(t('region')) + '</th><th>' + esc(t('roundTrip')) + '</th><th>' + esc(t('kmCol')) + '</th><th>' + esc(t('fees')) + '</th><th>' + esc(t('cashShare')) + '</th><th>' + esc(t('creditLimit')) + '</th><th>' + esc(t('govs')) + '</th><th>' + esc(t('nameEn')) + '</th><th>' + esc(t('nameAr')) + '</th><th></th></tr></thead><tbody>';
+    D.routes.forEach(function (r, j) {
+      var b = 'routes.' + j + '.';
+      h += '<tr><td>' + esc(nm(r.name)) + '</td><td>' + inp(b + 'hours', r.hours, { step: '0.5' }) + '</td><td>' + inp(b + 'km', r.km) + '</td><td>' + inp(b + 'fees', r.fees || 0) + '</td><td>' + inp(b + 'cashShare', r.cashShare, { type: 'pct' }) + '</td><td>' + inp(b + 'creditLimit', r.creditLimit) + '</td><td>' + inp(b + 'govs', r.govs, { type: 'list' }) + '</td><td>' + inp(b + 'name.en', r.name.en, { type: 'text' }) + '</td><td>' + inp(b + 'name.ar', r.name.ar, { type: 'text' }) + '</td><td><button class="x" data-act="rmroute" data-i="' + j + '" title="' + esc(t('remove')) + '">×</button></td></tr>';
+    });
+    h += '</tbody></table></div><p class="muted small">' + (typeof MAP !== 'undefined' ? Object.keys(MAP.paths).join(', ') : '') + '</p><p><button data-act="addroute">' + esc(t('addRoute')) + '</button></p></details>';
+    // Fleet
+    h += '<details><summary>' + esc(t('fleetSec')) + '</summary><div class="scroll"><table class="edit"><thead><tr><th></th><th>' + esc(t('count')) + '</th><th>' + esc(t('capKg')) + '</th><th>' + esc(t('hoursEach')) + '</th><th>' + esc(t('fuelLkm')) + '</th><th>' + esc(t('wearKm')) + '</th><th>' + esc(t('coldQ')) + '</th><th>' + esc(t('nameEn')) + '</th><th>' + esc(t('nameAr')) + '</th><th></th></tr></thead><tbody>';
+    V.forEach(function (v) {
+      var k = D.trucks[v], b = 'trucks.' + v + '.';
+      h += '<tr><td>' + esc(nm(k.name)) + '</td><td>' + inp(b + 'count', k.count, { step: '1' }) + '</td><td>' + inp(b + 'capKg', k.capKg) + '</td><td>' + inp(b + 'hoursEach', k.hoursEach) + '</td><td>' + inp(b + 'fuelLkm', k.fuelLkm, { step: '0.01' }) + '</td><td>' + inp(b + 'wearKm', k.wearKm, { step: '0.01' }) + '</td><td class="c">' + inp(b + 'cold', k.cold, { type: 'checkbox' }) + '</td><td>' + inp(b + 'name.en', k.name.en, { type: 'text' }) + '</td><td>' + inp(b + 'name.ar', k.name.ar, { type: 'text' }) + '</td><td><button class="x" data-act="rmtruck" data-v="' + esc(v) + '" title="' + esc(t('remove')) + '">×</button></td></tr>';
+    });
+    h += '</tbody></table></div><p><button data-act="addtruck">' + esc(t('addTruck')) + '</button></p></details>';
+    // Depot
+    h += '<details><summary>' + esc(t('depotSec')) + '</summary><div class="scroll"><table class="edit"><thead><tr><th></th><th>' + esc(t('availCol')) + '</th><th>' + esc(t('cost')) + '</th><th>' + esc(t('kg')) + '</th><th>' + esc(t('coldQ')) + '</th><th>' + esc(t('nameEn')) + '</th><th>' + esc(t('nameAr')) + '</th><th></th></tr></thead><tbody>';
+    D.products.forEach(function (p, i) {
+      var b = 'products.' + i + '.';
+      h += '<tr><td>' + esc(nm(p.name)) + '</td><td>' + inp(b + 'avail', p.avail) + '</td><td>' + inp(b + 'cost', p.cost, { step: '0.1' }) + '</td><td>' + inp(b + 'kg', p.kg, { step: '0.1' }) + '</td><td class="c">' + inp(b + 'cold', p.cold, { type: 'checkbox' }) + '</td><td>' + inp(b + 'name.en', p.name.en, { type: 'text' }) + '</td><td>' + inp(b + 'name.ar', p.name.ar, { type: 'text' }) + '</td><td><button class="x" data-act="rmprod" data-i="' + i + '" title="' + esc(t('remove')) + '">×</button></td></tr>';
+    });
+    h += '</tbody></table></div><p><button data-act="addprod">' + esc(t('addProduct')) + '</button></p></details>';
+    // Finance & ops
+    h += '<details><summary>' + esc(t('finSec')) + '</summary><div class="fields">' + field(t('cashAvail'), inp('cash.available', D.cash.available)) + field(t('fuelPrice'), inp('ops.fuelPrice', D.ops.fuelPrice, { step: '0.01' })) + field(t('driverHour'), inp('ops.driverHour', D.ops.driverHour, { step: '0.1' })) + field(t('loadingHours'), inp('ops.loadingHours', D.ops.loadingHours, { step: '0.5' })) + field(t('currency'), inp('currency', D.currency, { type: 'text' })) + '</div></details>';
+    return h;
+  }
+
+  function viewWhatIf() {
+    var h = '<p class="muted">' + esc(t('wiHint')) + '</p><div class="scen">';
+    Object.keys(E.SCENARIOS).forEach(function (k) { h += '<label class="scenrow' + (scen[k] ? ' on' : '') + '"><input type="checkbox" data-scen="' + k + '"' + (scen[k] ? ' checked' : '') + '><div><b>' + esc(t(k)) + '</b><div class="muted small">' + esc(t(k + 'D')) + '</div></div></label>'; });
+    h += '</div>';
+    var a = R.base, b = R.scen;
+    if (!activeScen().length) return h + '<p class="muted">' + esc(t('noScen')) + '</p>';
+    if (busy || !b) return h + '<p class="muted">' + esc(t('computing')) + '</p>';
+    if (b.status !== 'optimal') return h + '<div class="banner bad">' + esc(t('unsolved')) + '</div>';
+    function row(label, va, vb, f, lowerIsBetter) {
+      var d = vb - va, cls = Math.abs(d) < 0.5 ? '' : ((d > 0) !== !!lowerIsBetter ? 'good-t' : 'bad-t');
+      return '<tr><td>' + esc(label) + '</td><td class="num">' + f(va) + '</td><td class="num strong">' + f(vb) + '</td><td class="num ' + cls + '">' + (Math.abs(d) < 0.5 ? '–' : signed(d)) + '</td></tr>';
+    }
+    var topA = R.bn && R.bn.length && R.bn[0].tight ? resName(R.bn[0]) : t('nothingBinds');
+    var topB = R.scenBn && R.scenBn.length && R.scenBn[0].tight ? resName(R.scenBn[0]) : t('nothingBinds');
+    h += '<div class="scroll"><table class="cmp"><thead><tr><th></th><th class="num">' + esc(t('today')) + '</th><th class="num">' + esc(t('withScen')) + '</th><th class="num">' + esc(t('change')) + '</th></tr></thead><tbody>';
+    h += row(t('profit'), a.profit, b.profit, function (v) { return money(v); });
+    h += row(t('revenue'), a.revenue, b.revenue, function (v) { return money(v); });
+    h += row(t('freight'), a.freight, b.freight, function (v) { return money(v); }, true);
+    h += row(t('broken'), a.shortUnits, b.shortUnits, function (v) { return fmt(v); }, true);
+    h += row(t('trips'), a.trips, b.trips, function (v) { return fmt(v); }, true);
+    h += row(t('km'), a.km, b.km, function (v) { return fmt(v); }, true);
+    h += row(t('cashIn'), a.cashIn, b.cashIn, function (v) { return money(v); });
+    h += row(t('credit'), a.credit, b.credit, function (v) { return money(v); }, true);
+    h += '<tr><td>' + esc(t('bottleneck')) + '</td><td class="num">' + esc(topA) + '</td><td class="num strong">' + esc(topB) + '</td><td></td></tr>';
+    h += '</tbody></table></div>';
+    h += '<h3>' + esc(t('boardTitle')) + '</h3><div class="scroll"><table class="cmp"><thead><tr><th>' + esc(t('region')) + '</th><th class="num">' + esc(t('today')) + '</th><th class="num">' + esc(t('withScen')) + '</th><th class="num">' + esc(t('change')) + '</th></tr></thead><tbody>';
+    a.routes.forEach(function (ra) { var rb = byId(b.routes, ra.id); if (rb) h += row(nm(byId(D.routes, ra.id).name) + ' (' + t('cases') + ')', ra.casesTotal, rb.casesTotal, function (v) { return fmt(v); }); });
+    h += '</tbody></table></div>';
+    return h;
+  }
+
+  function viewData() {
+    var h = '<p class="muted">' + esc(t('saved')) + '</p>';
+    h += '<p><button data-act="copy">' + esc(t('copy')) + '</button> <span id="copymsg" class="muted small"></span></p>';
+    h += '<textarea id="exportbox" readonly spellcheck="false">' + esc(JSON.stringify(D, null, 1)) + '</textarea>';
+    h += '<p class="muted">' + esc(t('importHint')) + '</p><textarea id="importbox" spellcheck="false" placeholder="{ ... }"></textarea>';
+    h += '<p><button data-act="import">' + esc(t('loadBtn')) + '</button> <button class="ghost" data-act="reset">' + esc(t('reset')) + '</button> <span id="importmsg" class="small bad-t"></span></p>';
+    h += '<h2>' + esc(t('howTitle')) + '</h2><ol class="how"><li>' + esc(t('how1')) + '</li><li>' + esc(t('how2')) + '</li><li>' + esc(t('how3')) + '</li><li>' + esc(t('how4')) + '</li></ol>';
+    return h;
+  }
+
+  // ------------------------------------------------------------------ render
+  function render(structural) {
+    document.documentElement.lang = lang;
+    document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+    document.title = t('title');
+    var $ = function (id) { return document.getElementById(id); };
+    $('title').textContent = t('title'); $('subtitle').textContent = t('subtitle'); $('langbtn').textContent = t('langBtn');
+    $('weeklbl').textContent = t('week'); $('weekinp').value = D.week || '';
+    ['dispatch', 'inputs', 'whatif', 'data'].forEach(function (k) { var el = $('tab-' + k); el.textContent = t(k); el.classList.toggle('on', tab === k); el.setAttribute('aria-selected', tab === k ? 'true' : 'false'); });
+    var view = $('view');
+    if (tab === 'inputs' && structural === false && view.dataset.view === 'inputs') return;
+    var ae = document.activeElement;
+    if (tab === 'inputs' && view.dataset.view === 'inputs' && structural !== 'now' && ae && view.contains(ae) && ae.matches('input,select,textarea')) return;   // never yank focus from a field
+    var wasOpen = view.dataset.view === tab ? Array.prototype.map.call(view.querySelectorAll('details'), function (d) { return d.open; }) : null;
+    view.dataset.view = tab;
+    view.innerHTML = tab === 'dispatch' ? viewDispatch() : tab === 'inputs' ? viewInputs() : tab === 'whatif' ? viewWhatIf() : viewData();
+    if (wasOpen) Array.prototype.forEach.call(view.querySelectorAll('details'), function (d, i) { if (wasOpen[i] !== undefined) d.open = wasOpen[i]; });
+  }
+
+  // ------------------------------------------------------------------ events
+  function setPath(path, value) { var parts = path.split('.'), o = D; for (var i = 0; i < parts.length - 1; i++) { if (o[parts[i]] === undefined) o[parts[i]] = {}; o = o[parts[i]]; } o[parts[parts.length - 1]] = value; }
+  document.addEventListener('input', function (ev) {
+    var el = ev.target;
+    if (el.dataset.path) {
+      var kind = el.dataset.kind, v;
+      if (kind === 'bool') v = el.checked;
+      else if (kind === 'num') v = el.value === '' ? 0 : Math.max(0, parseFloat(el.value) || 0);
+      else if (kind === 'pct') v = Math.min(1, Math.max(0, (parseFloat(el.value) || 0) / 100));
+      else if (kind === 'list') v = el.value.split(/[,\s]+/).map(function (s) { return s.trim().toLowerCase(); }).filter(Boolean);
+      else v = el.value;
+      setPath(el.dataset.path, v);
+      changed(false);
+    } else if (el.id === 'weekinp') { D.week = el.value; save(); }
+  });
+  document.addEventListener('change', function (ev) {
+    var el = ev.target;
+    if (el.dataset.scen) { scen[el.dataset.scen] = el.checked; setTimeout(function () { compute(); }, 0); }
+  });
+  document.addEventListener('click', function (ev) {
+    var el = ev.target.closest('[data-act],[data-tab],#langbtn');
+    if (!el) return;
+    if (el.id === 'langbtn') { lang = lang === 'ar' ? 'en' : 'ar'; save(); render(true); return; }
+    if (el.dataset.tab) { tab = el.dataset.tab; render(true); return; }
+    var act = el.dataset.act, k;
+    if (act === 'addroute') { D.routes.push({ id: 'r' + Date.now().toString(36), name: { en: T.en.newRoute, ar: T.ar.newRoute }, govs: [], hours: 4, km: 150, fees: 0, cashShare: 0.5, creditLimit: 0, d: {} }); changed(true); }
+    else if (act === 'rmroute') { D.routes.splice(+el.dataset.i, 1); changed(true); }
+    else if (act === 'addtruck') { k = 'v' + Date.now().toString(36); D.trucks[k] = { name: { en: T.en.newTruck, ar: T.ar.newTruck }, cold: false, count: 1, capKg: 4000, hoursEach: 50, fuelLkm: 0.18, wearKm: 0.06 }; changed(true); }
+    else if (act === 'rmtruck') { delete D.trucks[el.dataset.v]; changed(true); }
+    else if (act === 'addprod') { D.products.push({ id: 'p' + Date.now().toString(36), name: { en: T.en.newProduct, ar: T.ar.newProduct }, cold: false, kg: 10, cost: 10, avail: 0 }); changed(true); }
+    else if (act === 'rmprod') { var pid = D.products[+el.dataset.i].id; D.products.splice(+el.dataset.i, 1); D.routes.forEach(function (r) { delete r.d[pid]; }); changed(true); }
+    else if (act === 'copy') {
+      var box = document.getElementById('exportbox'), msg = document.getElementById('copymsg');
+      var done = function () { msg.textContent = t('copied'); };
+      var fallback = function () { box.focus(); box.select(); try { document.execCommand('copy'); done(); } catch (e) { } };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(box.value).then(done, fallback); else fallback();
+    } else if (act === 'import') {
+      var txt = document.getElementById('importbox').value, imsg = document.getElementById('importmsg');
+      try {
+        var o = JSON.parse(txt);
+        if (!o || !Array.isArray(o.products) || !Array.isArray(o.routes) || !o.trucks || !o.cash || !o.ops) throw new Error('shape');
+        D = o; isSample = false; save(); tab = 'dispatch'; compute();
+      } catch (e) { imsg.textContent = t('badJson'); }
+    } else if (act === 'reset') { D = E.sampleData(); isSample = true; save(); tab = 'dispatch'; compute(); }
+  });
+
+  load(); compute();
+})();
+
+</script>

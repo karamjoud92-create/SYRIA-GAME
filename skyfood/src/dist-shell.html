@@ -1,0 +1,41 @@
+<title>Sky Joud Distribution Desk</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap">
+<style>
+/*CSS*/
+.map{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:.75rem;direction:ltr}
+.map svg{width:100%;height:auto;display:block;max-height:520px}
+.map path{stroke:var(--bg);stroke-width:1.5;transition:fill-opacity .2s}
+.map text{font-size:15px;font-weight:700;fill:var(--fg);paint-order:stroke;stroke:var(--card);stroke-width:4px;text-anchor:middle;font-family:var(--font)}
+.map text.sub{font-size:12px;font-weight:500;fill:var(--muted)}
+.legend{display:flex;flex-wrap:wrap;gap:.4rem 1rem;font-size:.8rem;color:var(--muted);margin-top:.5rem;direction:inherit}
+.legend i{display:inline-block;width:.8rem;height:.8rem;border-radius:3px;vertical-align:-2px;margin-inline-end:.3rem}
+.cuts{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:.6rem}
+.cut{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:.7rem .9rem}
+.cut b{display:block;margin-bottom:.2rem}
+.cut ul{margin:.3rem 0 0;padding-inline-start:1.1rem;font-size:.85rem}
+.note{font-size:.8rem;color:var(--muted);margin-top:.4rem}
+table.plan td:nth-child(2){min-width:9rem} table.plan td:first-child{min-width:8rem}
+</style>
+<div class="wrap">
+  <header>
+    <div><h1 id="title">Sky Joud Distribution Desk</h1><p id="subtitle"></p></div>
+    <div class="hdr-right">
+      <label><span id="weeklbl"></span><input id="weekinp" type="text" placeholder="2026-W48"></label>
+      <button id="langbtn" class="ghost">English</button>
+    </div>
+  </header>
+  <nav role="tablist">
+    <button id="tab-dispatch" data-tab="dispatch" role="tab"></button>
+    <button id="tab-inputs" data-tab="inputs" role="tab"></button>
+    <button id="tab-whatif" data-tab="whatif" role="tab"></button>
+    <button id="tab-data" data-tab="data" role="tab"></button>
+  </nav>
+  <main id="view"></main>
+</div>
+<script>
+/*ENGINE*/
+</script>
+<script>
+/*UI*/
+</script>
